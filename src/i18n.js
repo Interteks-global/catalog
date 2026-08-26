@@ -57,7 +57,7 @@ const DICT = {
     'practice.caption': 'The Adıyaman mill',
 
     'field.label': 'Brands · Chapter III',
-    'field.headline': 'Our labels, one <em>thread.</em>',
+    'field.headline': 'Separate labels, the <em>same</em> mill.',
     'field.c1.title': 'Grimelange',
     'field.c1.desc': 'Founded in 2020 on more than thirty years of production experience: a young, minimal reading of a complex craft. Affordable, sustainable and premium at once — less, but better.',
     'field.c1.tag': 'Since 2020 · Galataport',
@@ -257,7 +257,7 @@ const DICT = {
     'practice.caption': 'Adıyaman fabrikası',
 
     'field.label': 'Markalar · Bölüm III',
-    'field.headline': 'Markalarımız, tek <em>iplik.</em>',
+    'field.headline': 'Ayrı markalar, <em>aynı</em> fabrika.',
     'field.c1.title': 'Grimelange',
     'field.c1.desc': '2020’de, 30 yılı aşkın üretim tecrübemizin üzerine kurulan Grimelange, karmaşık üretim dünyasının genç ve dinamik yorumu. Minimal tasarım felsefesiyle satın alınabilir, sürdürülebilir ve premium giysiler üretiyor; “az çoktur” ilkesine inanıyor.',
     'field.c1.tag': '2020’den beri · Galataport',

@@ -448,7 +448,7 @@ body.nav-open .nav__burger span:last-child {
 }
 
 .hero__video {
-  filter: contrast(1.06) saturate(1.12);
+  filter: contrast(1.1) saturate(1.16);
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -466,25 +466,25 @@ body.nav-open .nav__burger span:last-child {
   height: 34px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--rule);
+  border: 1px solid rgba(247, 245, 241, 0.4);
   border-radius: 50%;
-  background: rgba(247, 245, 241, 0.82);
+  background: rgba(18, 16, 14, 0.32);
   backdrop-filter: blur(6px);
   cursor: pointer;
-  opacity: 0.55;
+  opacity: 0.6;
   transition: opacity 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
 }
 
 .hero__videotoggle:hover,
 .hero__videotoggle:focus-visible {
   opacity: 1;
-  border-color: var(--fg);
+  border-color: rgba(247, 245, 241, 0.85);
 }
 
 .hero__videotoggle-icon {
   width: 9px;
   height: 11px;
-  background: var(--fg);
+  background: #fbfaf7;
 }
 
 .hero__videotoggle[data-state='playing'] .hero__videotoggle-icon {
@@ -502,8 +502,8 @@ body.nav-open .nav__burger span:last-child {
   z-index: 1;
   pointer-events: none;
   background-image:
-    radial-gradient(ellipse 46% 40% at 50% 47%, rgba(247, 245, 241, 0.82) 0%, rgba(247, 245, 241, 0.5) 42%, rgba(247, 245, 241, 0) 80%),
-    linear-gradient(180deg, rgba(247, 245, 241, 0.96) 0%, rgba(247, 245, 241, 0.9) 9%, rgba(247, 245, 241, 0.55) 15%, rgba(247, 245, 241, 0) 25%, rgba(247, 245, 241, 0) 71%, rgba(247, 245, 241, 0.5) 86%, rgba(247, 245, 241, 0.92) 95%, rgba(247, 245, 241, 0.95) 100%);
+    radial-gradient(ellipse 60% 50% at 50% 52%, rgba(18, 16, 14, 0.26) 0%, rgba(18, 16, 14, 0) 78%),
+    linear-gradient(180deg, rgba(18, 16, 14, 0.55) 0%, rgba(18, 16, 14, 0.4) 10%, rgba(18, 16, 14, 0.12) 24%, rgba(18, 16, 14, 0.06) 58%, rgba(18, 16, 14, 0.3) 82%, rgba(18, 16, 14, 0.52) 96%, rgba(18, 16, 14, 0.56) 100%);
 }
 
 .hero__topbar,
@@ -512,16 +512,6 @@ body.nav-open .nav__burger span:last-child {
   position: relative;
   z-index: 2;
 }
-.hero__topbar,
-.hero__caption,
-.hero__signoff,
-.hero__cue {
-  text-shadow:
-    0 0 5px rgba(247, 245, 241, 1),
-    0 0 12px rgba(247, 245, 241, 0.98),
-    0 1px 20px rgba(247, 245, 241, 0.92);
-}
-
 .hero__topbar {
   display: flex;
   justify-content: space-between;
@@ -529,7 +519,8 @@ body.nav-open .nav__burger span:last-child {
   font-size: 11px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--fg-dim);
+  color: rgba(252, 251, 248, 0.96);
+  text-shadow: 0 1px 2px rgba(12, 10, 9, 0.62), 0 2px 16px rgba(12, 10, 9, 0.72);
 }
 
 .hero__core {
@@ -541,17 +532,27 @@ body.nav-open .nav__burger span:last-child {
 }
 
 .hero__eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
-  color: var(--fg);
-  opacity: 0.75;
-  text-shadow:
-    0 0 6px rgba(247, 245, 241, 1),
-    0 0 14px rgba(247, 245, 241, 0.95),
-    0 1px 22px rgba(247, 245, 241, 0.9);
-  margin-bottom: clamp(20px, 3vh, 36px);
+  color: rgba(247, 245, 241, 0.82);
+  text-shadow: 0 1px 16px rgba(18, 16, 14, 0.65);
+  margin-bottom: clamp(24px, 3.4vh, 40px);
+}
+
+/* a hairline either side of the eyebrow, drawn in the type's own colour */
+.hero__eyebrow::before,
+.hero__eyebrow::after {
+  content: '';
+  width: clamp(24px, 5vw, 64px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
 }
 
 .hero__title {
@@ -562,9 +563,10 @@ body.nav-open .nav__burger span:last-child {
   letter-spacing: -0.018em;
   max-width: 14ch;
   text-wrap: balance;
+  color: #fbfaf7;
   text-shadow:
-    0 0 10px rgba(247, 245, 241, 0.92),
-    0 2px 34px rgba(247, 245, 241, 0.85);
+    0 1px 2px rgba(18, 16, 14, 0.28),
+    0 6px 40px rgba(18, 16, 14, 0.55);
 }
 
 .hero__line {
@@ -573,7 +575,31 @@ body.nav-open .nav__burger span:last-child {
 
 .hero__line--italic {
   font-style: italic;
-  color: var(--accent);
+  color: #f0a882;
+}
+
+/* the lines lift in on load, since the hero no longer animates itself */
+.hero__line {
+  animation: hero-line 1.15s var(--ease-out) both;
+}
+
+.hero__line:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.hero__eyebrow {
+  animation: hero-line 1s var(--ease-out) both;
+}
+
+@keyframes hero-line {
+  from {
+    opacity: 0;
+    transform: translateY(0.28em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .hero__bottom {
@@ -586,7 +612,8 @@ body.nav-open .nav__burger span:last-child {
 .hero__caption {
   font-size: 13px;
   line-height: 1.6;
-  color: var(--fg-dim);
+  color: rgba(252, 251, 248, 0.96);
+  text-shadow: 0 1px 2px rgba(12, 10, 9, 0.62), 0 2px 16px rgba(12, 10, 9, 0.72);
   max-width: 32ch;
 }
 
@@ -598,14 +625,15 @@ body.nav-open .nav__burger span:last-child {
   font-size: 11px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--fg-dim);
+  color: rgba(252, 251, 248, 0.96);
+  text-shadow: 0 1px 2px rgba(12, 10, 9, 0.62), 0 2px 16px rgba(12, 10, 9, 0.72);
 }
 
 .hero__cue-line {
   position: relative;
   width: 1px;
   height: 48px;
-  background: var(--rule);
+  background: rgba(247, 245, 241, 0.3);
   overflow: hidden;
 }
 
@@ -613,7 +641,7 @@ body.nav-open .nav__burger span:last-child {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--accent);
+  background: #f0a882;
   transform: translateY(-100%);
   animation: cue 2.6s var(--ease-out) infinite;
 }
@@ -636,7 +664,8 @@ body.nav-open .nav__burger span:last-child {
   font-size: 11px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--fg-dim);
+  color: rgba(252, 251, 248, 0.96);
+  text-shadow: 0 1px 2px rgba(12, 10, 9, 0.62), 0 2px 16px rgba(12, 10, 9, 0.72);
 }
 .page-stack {
   position: relative;
@@ -2226,6 +2255,8 @@ textarea.field__input {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero__line,
+  .hero__eyebrow,
   .hero__cue-line::after,
   .marquee__track {
     animation: none;
