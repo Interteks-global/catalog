@@ -4,7 +4,11 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
-const SOURCE = process.argv[2] || 'C:/Users/seyff/Desktop/katalog/catalog_.html';
+const SOURCE = process.argv[2];
+if (!SOURCE) {
+  console.error('usage: node tools/build-catalog.mjs <path to catalog export .html>');
+  process.exit(1);
+}
 const OUT = resolve(ROOT, 'public/data/products.json');
 
 const CDN = 'https://cdn.dsmcdn.com/';
