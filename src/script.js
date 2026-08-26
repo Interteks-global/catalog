@@ -321,7 +321,7 @@ function loadTextures(renderer) {
   const load = (index) =>
     new Promise((resolve) => {
       loader.load(
-        `/images/img${index}.jpg`,
+        new URL(`images/img${index}.jpg`, document.baseURI).href,
         (texture) => {
           texture.colorSpace = THREE.SRGBColorSpace;
           texture.anisotropy = maxAnisotropy;
