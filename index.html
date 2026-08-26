@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Interteks Global — Wholesale textile catalogue</title>
+    <meta
+      name="description"
+      content="Interteks Global is a fully integrated textile house in Adıyaman, Türkiye. Three labels — Grimelange, Urban Beat and Ethiquet — from GOTS-certified organic cotton. Browse the wholesale catalogue and send us a request list."
+    />
+    <meta name="theme-color" content="#f7f5f1" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.dsmcdn.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="nav">
+      <a class="nav__brand" href="#hero">
+        <img
+          class="nav__logo"
+          src="/logo.png"
+          width="900"
+          height="184"
+          alt="Interteks Global"
+          data-i18n-attr="alt:nav.brandAlt"
+        />
+        <span class="nav__sub" data-i18n="nav.house">Wholesale &amp; export</span>
+      </a>
+
+      <nav class="nav__links" id="nav-links" aria-label="Primary">
+        <a href="#manifesto" data-i18n="nav.manifesto">House</a>
+        <a href="#practice" data-i18n="nav.practice">Practice</a>
+        <a href="#field" data-i18n="nav.brands">Brands</a>
+        <a href="#catalogue" data-i18n="nav.catalogue">Catalogue</a>
+        <a href="#approach" data-i18n="nav.approach">Approach</a>
+        <a href="#conversation" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="nav__tools">
+        <div class="lang" role="group" data-i18n-attr="aria-label:nav.langLabel" aria-label="Language">
+          <button type="button" class="lang__btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <span class="lang__sep" aria-hidden="true">/</span>
+          <button type="button" class="lang__btn" data-lang-btn="tr" aria-pressed="false">TR</button>
+        </div>
+
+        <button
+          type="button"
+          class="cart-trigger"
+          data-cart-trigger
+          aria-expanded="false"
+          aria-controls="cart-drawer"
+          data-i18n-attr="aria-label:nav.cartOpen"
+          aria-label="Open request list"
+        >
+          <svg class="cart-trigger__icon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M7 3.5h6a1 1 0 0 1 1 1V6H6V4.5a1 1 0 0 1 1-1Z" />
+            <path d="M6 5H4.6a1 1 0 0 0-1 1v9.4a1 1 0 0 0 1 1h10.8a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H14" />
+            <path d="M7.2 9.4h5.6M7.2 12.4h3.6" />
+          </svg>
+          <span class="cart-trigger__label" data-i18n="nav.cart">Request list</span>
+          <span class="cart-trigger__badge" data-cart-badge hidden></span>
+        </button>
+
+        <button
+          type="button"
+          class="nav__burger"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="nav-links"
+          data-i18n-attr="aria-label:nav.menu"
+          aria-label="Menu"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero" aria-label="Introduction">
+        <div class="hero__topbar">
+          <span data-i18n="hero.vol">Vol. 01 — Interteks Global</span>
+          <span data-i18n="hero.coords">37.7648° N, 38.2786° E</span>
+          <span data-i18n="hero.index">Three brands · 3,692 models</span>
+        </div>
+
+        <div class="hero__core">
+          <p class="hero__eyebrow" data-i18n="hero.eyebrow">Cotton · Thread · Cloth</p>
+          <h1 class="hero__title">
+            <span class="hero__line" data-i18n="hero.line1">From cotton</span>
+            <span class="hero__line hero__line--italic" data-i18n="hero.line2">to thread</span>
+            <span class="hero__line" data-i18n="hero.line3">to cloth.</span>
+          </h1>
+        </div>
+
+        <div class="hero__bottom">
+          <p class="hero__caption" data-i18n="hero.caption">
+            Ten pieces from the current season, wound on a single warp. Scroll to turn the loom.
+          </p>
+          <div class="hero__cue" aria-hidden="true">
+            <span class="hero__cue-line"></span>
+            <span data-i18n="hero.scroll">Scroll</span>
+          </div>
+          <p class="hero__signoff" data-i18n="hero.signoff">Adıyaman · est. 1993</p>
+        </div>
+      </section>
+
+      <div class="page-stack">
+        <!-- I — House -->
+        <section class="section section--charcoal" id="manifesto">
+          <div class="section__inner section__inner--manifesto">
+            <p class="label reveal-text" data-i18n="manifesto.label">House · Chapter I</p>
+
+            <div class="section__body">
+              <h2 class="headline headline--split" data-i18n="manifesto.headline">
+                Everyone has a story. We weave the cloth it is <em>told</em> in.
+              </h2>
+              <p class="prose reveal-text" data-i18n="manifesto.p1">
+                The mill began in 1993 on a factory floor in Adıyaman, producing ready-to-wear for
+                European houses. In 2020 the same hands started signing their own work under three
+                labels. Nothing else changed: the cotton still arrives raw and leaves as a finished
+                garment without ever crossing the road.
+              </p>
+              <p class="prose reveal-text" data-i18n="manifesto.p2">
+                A fully integrated line — cotton to thread, thread to cloth, cloth to print,
+                embroidery and finishing — means every decision about weight, hand and drape is
+                made in one building, by people who will see the piece again on a hanger.
+              </p>
+
+              <ul class="stats" role="list">
+                <li class="stat reveal-text">
+                  <span class="stat__num" data-count="1993">0</span>
+                  <span class="stat__label" data-i18n="manifesto.stat1">Founded</span>
+                </li>
+                <li class="stat reveal-text">
+                  <span class="stat__num" data-count="2020">0</span>
+                  <span class="stat__label" data-i18n="manifesto.stat2">Own labels</span>
+                </li>
+                <li class="stat reveal-text">
+                  <span class="stat__num"><span data-count="100">0</span>%</span>
+                  <span class="stat__label" data-i18n="manifesto.stat3">GOTS organic cotton</span>
+                </li>
+                <li class="stat reveal-text">
+                  <span class="stat__num"><span data-count="1">0</span></span>
+                  <span class="stat__label" data-i18n="manifesto.stat4">Integrated line</span>
+                </li>
+              </ul>
+            </div>
+
+            <figure class="media media--tall reveal-img">
+              <img class="parallax-img" src="/images/manifesto.jpg" alt="" loading="lazy" />
+              <figcaption class="media__caption" data-i18n="manifesto.caption">
+                From the current season
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Marquee -->
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee__track">
+            <span>Grimelange</span><span>·</span><span>Urban Beat</span><span>·</span><span>Ethiquet</span><span>·</span>
+            <span>Grimelange</span><span>·</span><span>Urban Beat</span><span>·</span><span>Ethiquet</span><span>·</span>
+            <span>Grimelange</span><span>·</span><span>Urban Beat</span><span>·</span><span>Ethiquet</span><span>·</span>
+            <span>Grimelange</span><span>·</span><span>Urban Beat</span><span>·</span><span>Ethiquet</span><span>·</span>
+          </div>
+        </div>
+
+        <!-- II — Practice -->
+        <section class="section section--linen" id="practice">
+          <div class="section__inner">
+            <div class="section__head">
+              <p class="label reveal-text" data-i18n="practice.label">Practice · Chapter II</p>
+              <h2 class="headline headline--split" data-i18n="practice.headline">
+                Five disciplines under <em>one</em> roof.
+              </h2>
+            </div>
+
+            <div class="practice">
+              <ul class="rows" role="list">
+                <li class="row reveal-text">
+                  <span class="row__num">01</span>
+                  <span class="row__name" data-i18n="practice.r1.name">Spinning</span>
+                  <span class="row__desc" data-i18n="practice.r1.desc">Ring-spun yarns from GOTS-certified organic cotton, twisted to counts we set ourselves.</span>
+                  <span class="row__meta" data-i18n="practice.r1.meta">Cotton · Organic</span>
+                </li>
+                <li class="row reveal-text">
+                  <span class="row__num">02</span>
+                  <span class="row__name" data-i18n="practice.r2.name">Weaving &amp; knitting</span>
+                  <span class="row__desc" data-i18n="practice.r2.desc">Jersey, interlock, fleece and woven cloth developed on the mill floor for our own collections.</span>
+                  <span class="row__meta" data-i18n="practice.r2.meta">Jersey · Fleece · Woven</span>
+                </li>
+                <li class="row reveal-text">
+                  <span class="row__num">03</span>
+                  <span class="row__name" data-i18n="practice.r3.name">Print &amp; embroidery</span>
+                  <span class="row__desc" data-i18n="practice.r3.desc">In-house screen, digital and embroidery lines, so a graphic is sampled the same day it is drawn.</span>
+                  <span class="row__meta" data-i18n="practice.r3.meta">Screen · Digital · Stitch</span>
+                </li>
+                <li class="row reveal-text">
+                  <span class="row__num">04</span>
+                  <span class="row__name" data-i18n="practice.r4.name">Finishing</span>
+                  <span class="row__desc" data-i18n="practice.r4.desc">Enzyme, peach and special apre treatments — the last step that decides how a cloth feels on skin.</span>
+                  <span class="row__meta" data-i18n="practice.r4.meta">Apre · Wash</span>
+                </li>
+                <li class="row reveal-text">
+                  <span class="row__num">05</span>
+                  <span class="row__name" data-i18n="practice.r5.name">Garment</span>
+                  <span class="row__desc" data-i18n="practice.r5.desc">Cut, sewn, checked and packed under one roof, shipped with a support team behind it around the clock.</span>
+                  <span class="row__meta" data-i18n="practice.r5.meta">Cut · Sew · Ship</span>
+                </li>
+              </ul>
+
+              <figure class="media media--practice reveal-img">
+                <img class="parallax-img" src="/images/practice.jpg" alt="" loading="lazy" />
+                <figcaption class="media__caption" data-i18n="practice.caption">
+                  Woven, printed, finished in-house
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- III — Brands -->
+        <section class="section section--melange" id="field">
+          <div class="section__inner">
+            <div class="section__head">
+              <p class="label reveal-text" data-i18n="field.label">Brands · Chapter III</p>
+              <h2 class="headline headline--split" data-i18n="field.headline">
+                Three labels, one <em>thread.</em>
+              </h2>
+            </div>
+
+            <ul class="cards" role="list">
+              <li class="card">
+                <figure class="media media--card reveal-img">
+                  <img class="parallax-img" src="/images/brand-grimelange.jpg" alt="" loading="lazy" />
+                </figure>
+                <div class="card__meta reveal-text">
+                  <span class="card__num">01</span>
+                  <h3 class="card__title" data-i18n="field.c1.title">Grimelange</h3>
+                  <p class="card__desc" data-i18n="field.c1.desc">Minimal essentials in timeless silhouettes. Women and men, every piece in organic cotton.</p>
+                  <span class="card__tag" data-i18n="field.c1.tag">Essentials · Since 2020</span>
+                </div>
+              </li>
+              <li class="card card--offset">
+                <figure class="media media--card reveal-img">
+                  <img class="parallax-img" src="/images/brand-urbanbeat.jpg" alt="" loading="lazy" />
+                </figure>
+                <div class="card__meta reveal-text">
+                  <span class="card__num">02</span>
+                  <h3 class="card__title" data-i18n="field.c2.title">Urban Beat</h3>
+                  <p class="card__desc" data-i18n="field.c2.desc">Activewear that opens space to movement. Run, yoga, train — bindings and gathered panels in place of logos.</p>
+                  <span class="card__tag" data-i18n="field.c2.tag">Activewear · Run · Yoga</span>
+                </div>
+              </li>
+              <li class="card">
+                <figure class="media media--card reveal-img">
+                  <img class="parallax-img" src="/images/brand-ethiquet.jpg" alt="" loading="lazy" />
+                </figure>
+                <div class="card__meta reveal-text">
+                  <span class="card__num">03</span>
+                  <h3 class="card__title" data-i18n="field.c3.title">Ethiquet</h3>
+                  <p class="card__desc" data-i18n="field.c3.desc">Where quiet is the luxury. Organic linen, hand-finished edges, and nothing that does not need to be there.</p>
+                  <span class="card__tag" data-i18n="field.c3.tag">Linen · 180 gsm</span>
+                </div>
+              </li>
+            </ul>
+
+            <p class="cards__cta reveal-text">
+              <a class="link-arrow" href="#catalogue">
+                <span data-i18n="field.browse">Browse the catalogue</span>
+                <span class="link-arrow__mark" aria-hidden="true">↓</span>
+              </a>
+            </p>
+          </div>
+        </section>
+
+        <!-- IV — Catalogue -->
+        <section class="section section--linen section--catalogue" id="catalogue">
+          <div class="section__inner">
+            <div class="section__head">
+              <p class="label reveal-text" data-i18n="cat.label">Catalogue · Chapter IV</p>
+              <h2 class="headline headline--split" data-i18n="cat.headline">
+                The whole <em>book,</em> open.
+              </h2>
+              <p class="prose reveal-text" data-i18n="cat.intro">
+                Every model currently on the floor, across all three labels. Build a request list
+                and send it to us — we come back with lead times, minimums and terms.
+              </p>
+            </div>
+
+            <p class="catalog__status" data-catalog-status data-i18n="cat.loading">
+              Loading the catalogue…
+            </p>
+
+            <div class="catalog" data-catalog-panel hidden>
+              <div class="brand-tabs" data-brand-tabs role="group"></div>
+
+              <div class="filters">
+                <label class="field field--search">
+                  <span class="field__label" data-i18n="cat.searchLabel">Search</span>
+                  <input
+                    type="search"
+                    class="field__input"
+                    data-filter-search
+                    data-i18n-attr="placeholder:cat.searchPlaceholder"
+                    placeholder="Search by name, category or code"
+                  />
+                </label>
+
+                <label class="field">
+                  <span class="field__label" data-i18n="cat.category">Category</span>
+                  <select class="field__select" data-filter-category></select>
+                </label>
+
+                <label class="field">
+                  <span class="field__label" data-i18n="cat.gender">Line</span>
+                  <select class="field__select" data-filter-gender></select>
+                </label>
+
+                <label class="field">
+                  <span class="field__label" data-i18n="cat.size">Size</span>
+                  <select class="field__select" data-filter-size></select>
+                </label>
+
+                <label class="field">
+                  <span class="field__label" data-i18n="cat.sort">Sort</span>
+                  <select class="field__select" data-filter-sort></select>
+                </label>
+
+                <button type="button" class="btn btn--ghost" data-filter-reset data-i18n="cat.reset">
+                  Clear filters
+                </button>
+              </div>
+
+              <p class="catalog__count" data-catalog-count aria-live="polite"></p>
+
+              <ul class="products" data-catalog-grid role="list"></ul>
+
+              <p class="catalog__empty" data-catalog-empty hidden data-i18n="cat.empty">
+                No model matches these filters.
+              </p>
+
+              <button type="button" class="btn btn--wide" data-catalog-more hidden>Load more</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- V — Approach -->
+        <section class="section section--charcoal" id="approach">
+          <div class="section__inner section__inner--approach">
+            <div class="approach__text">
+              <div class="section__head">
+                <p class="label reveal-text" data-i18n="approach.label">Approach · Chapter V</p>
+                <h2 class="headline headline--split" data-i18n="approach.headline">
+                  Four passes of the <em>shuttle.</em>
+                </h2>
+              </div>
+
+              <ol class="steps" role="list">
+                <li class="step reveal-text">
+                  <span class="step__num">01</span>
+                  <h3 class="step__title" data-i18n="approach.s1.title">Cotton</h3>
+                  <p class="step__text" data-i18n="approach.s1.text">GOTS-certified organic cotton, bought as fibre, not as fabric. The origin sets the ceiling for everything after.</p>
+                </li>
+                <li class="step reveal-text">
+                  <span class="step__num">02</span>
+                  <h3 class="step__title" data-i18n="approach.s2.title">Thread</h3>
+                  <p class="step__text" data-i18n="approach.s2.text">Spun in the same building to a count and twist we write ourselves, then sampled until the hand is right.</p>
+                </li>
+                <li class="step reveal-text">
+                  <span class="step__num">03</span>
+                  <h3 class="step__title" data-i18n="approach.s3.title">Cloth</h3>
+                  <p class="step__text" data-i18n="approach.s3.text">Knitted or woven, printed or embroidered, then finished. First metres are worn and washed before anything goes to the line.</p>
+                </li>
+                <li class="step reveal-text">
+                  <span class="step__num">04</span>
+                  <h3 class="step__title" data-i18n="approach.s4.title">Garment</h3>
+                  <p class="step__text" data-i18n="approach.s4.text">Cut, sewn, checked. Affordable and sustainable are not a trade-off when the whole chain is yours to balance.</p>
+                </li>
+              </ol>
+            </div>
+
+            <figure class="media media--sticky reveal-img">
+              <img class="parallax-img" src="/images/approach.jpg" alt="" loading="lazy" />
+              <figcaption class="media__caption" data-i18n="approach.caption">Finishing, chapter V</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- VI — Contact -->
+        <section class="section section--linen section--contact" id="conversation">
+          <div class="section__inner">
+            <p class="label reveal-text" data-i18n="contact.label">Contact · Chapter VI</p>
+            <h2 class="headline headline--split" data-i18n="contact.headline">
+              Tell us your story. We will bring the <em>cloth.</em>
+            </h2>
+
+            <a class="contact__email reveal-text" href="mailto:bilgiislem@internettekstil.com.tr">
+              <span>bilgiislem@internettekstil.com.tr</span>
+              <span class="contact__arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <div class="contact__cols">
+              <div class="contact__col reveal-text">
+                <p class="label" data-i18n="contact.mill">Mill &amp; studio</p>
+                <p class="prose" data-i18n="contact.millText">Interteks Global<br />Adıyaman, Türkiye</p>
+              </div>
+              <div class="contact__col reveal-text">
+                <p class="label" data-i18n="contact.follow">Labels</p>
+                <p class="prose">
+                  Grimelange<br />
+                  Urban Beat<br />
+                  Ethiquet
+                </p>
+              </div>
+              <div class="contact__col reveal-text">
+                <p class="label" data-i18n="contact.service">Service</p>
+                <p class="prose" data-i18n="contact.serviceText">Support around the clock<br />Worldwide wholesale &amp; export</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div class="section__inner footer__inner">
+            <span data-i18n="footer.copy">© 2026 Interteks Global</span>
+            <span data-i18n="footer.tagline">Cotton · Thread · Cloth</span>
+            <a href="#hero" data-i18n="footer.top">Back to top ↑</a>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Product detail -->
+    <div class="modal" data-product-modal aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+      <div class="modal__backdrop" data-modal-backdrop></div>
+      <div class="modal__panel">
+        <button
+          type="button"
+          class="modal__close"
+          data-modal-close
+          data-i18n-attr="aria-label:modal.close"
+          aria-label="Close"
+        >
+          ×
+        </button>
+
+        <div class="modal__gallery">
+          <div class="modal__stage">
+            <img class="modal__image" data-modal-image src="" alt="" referrerpolicy="no-referrer" />
+            <button
+              type="button"
+              class="modal__nav modal__nav--prev"
+              data-modal-prev
+              data-i18n-attr="aria-label:modal.prev"
+              aria-label="Previous image"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              class="modal__nav modal__nav--next"
+              data-modal-next
+              data-i18n-attr="aria-label:modal.next"
+              aria-label="Next image"
+            >
+              ›
+            </button>
+          </div>
+          <div class="modal__thumbs" data-modal-thumbs></div>
+        </div>
+
+        <div class="modal__body">
+          <p class="modal__brand" data-modal-brand></p>
+          <h3 class="modal__name" id="modal-name" data-modal-name></h3>
+          <p class="modal__cat" data-modal-cat></p>
+          <p class="modal__code" data-modal-code></p>
+
+          <p class="modal__desc" data-modal-desc></p>
+
+          <dl class="modal__specs">
+            <div>
+              <dt data-i18n="cat.moq">Min. order</dt>
+              <dd data-modal-moq></dd>
+            </div>
+            <div>
+              <dt data-i18n="cat.weight">Unit weight</dt>
+              <dd data-modal-weight></dd>
+            </div>
+          </dl>
+
+          <div class="modal__choices">
+            <label class="field">
+              <span class="field__label" data-i18n="modal.chooseColour">Colour</span>
+              <select class="field__select" data-modal-colour></select>
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="modal.chooseSize">Size</span>
+              <select class="field__select" data-modal-size></select>
+            </label>
+            <label class="field field--qty">
+              <span class="field__label" data-i18n="modal.quantity">Quantity</span>
+              <input class="field__input" type="number" min="1" step="1" inputmode="numeric" data-modal-qty value="1" />
+            </label>
+          </div>
+
+          <button type="button" class="btn btn--wide" data-modal-add data-i18n="cat.add">Add to list</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Request list -->
+    <aside class="drawer" id="cart-drawer" data-cart-drawer aria-hidden="true" aria-labelledby="cart-title">
+      <div class="drawer__backdrop" data-cart-backdrop></div>
+      <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <header class="drawer__head">
+          <h2 class="drawer__title" id="cart-title" data-i18n="cart.title">Request list</h2>
+          <button
+            type="button"
+            class="drawer__close"
+            data-cart-close
+            data-i18n-attr="aria-label:cart.close"
+            aria-label="Close request list"
+          >
+            ×
+          </button>
+        </header>
+
+        <p class="drawer__summary" data-cart-summary aria-live="polite"></p>
+
+        <div class="drawer__empty" data-cart-empty>
+          <p data-i18n="cart.empty">Your request list is empty. Add models from the catalogue.</p>
+          <a class="btn btn--ghost" href="#catalogue" data-i18n="cart.emptyCta">Go to the catalogue</a>
+        </div>
+
+        <div class="drawer__body" data-cart-body hidden>
+          <ul class="cart-list" data-cart-list role="list"></ul>
+
+          <div class="drawer__actions">
+            <p class="drawer__actions-label" data-i18n="cart.export">Download</p>
+            <div class="drawer__buttons">
+              <button type="button" class="btn" data-export-xlsx data-i18n="cart.exportXlsx">Excel (.xlsx)</button>
+              <button type="button" class="btn" data-export-csv data-i18n="cart.exportCsv">CSV (.csv)</button>
+              <button type="button" class="btn btn--ghost" data-cart-copy data-i18n="cart.copy">Copy list as text</button>
+            </div>
+          </div>
+
+          <form class="drawer__form" data-cart-form novalidate>
+            <p class="drawer__actions-label" data-i18n="cart.sendTitle">Send by e-mail</p>
+            <p class="drawer__hint" data-i18n="cart.sendIntro">
+              Your list opens in your own mail app, pre-filled and addressed to us. Attach the Excel
+              or CSV file above if you would like the full table.
+            </p>
+
+            <div class="form-grid">
+              <label class="field">
+                <span class="field__label" data-i18n="cart.name">Full name</span>
+                <input class="field__input" name="name" type="text" autocomplete="name" required />
+              </label>
+              <label class="field">
+                <span class="field__label" data-i18n="cart.company">Company</span>
+                <input class="field__input" name="company" type="text" autocomplete="organization" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-i18n="cart.email">E-mail</span>
+                <input class="field__input" name="email" type="email" autocomplete="email" required />
+              </label>
+              <label class="field">
+                <span class="field__label" data-i18n="cart.phone">Phone</span>
+                <input class="field__input" name="phone" type="tel" autocomplete="tel" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-i18n="cart.country">Country</span>
+                <input class="field__input" name="country" type="text" autocomplete="country-name" />
+              </label>
+              <label class="field field--wide">
+                <span class="field__label" data-i18n="cart.note">Note</span>
+                <textarea
+                  class="field__input"
+                  name="note"
+                  rows="3"
+                  data-i18n-attr="placeholder:cart.notePlaceholder"
+                  placeholder="Lead time, packaging, labelling, anything else…"
+                ></textarea>
+              </label>
+            </div>
+
+            <p class="drawer__status" data-cart-status hidden aria-live="polite"></p>
+
+            <div class="drawer__buttons">
+              <button type="submit" class="btn btn--solid" data-i18n="cart.send">Open e-mail</button>
+              <button type="button" class="btn btn--ghost" data-cart-clear data-i18n="cart.clear">
+                Empty the list
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </aside>
+
+    <script type="module" src="/src/script.js"></script>
+  </body>
+</html>
