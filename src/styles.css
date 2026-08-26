@@ -289,7 +289,8 @@ body.nav-on-light .nav {
 .nav__links {
   justify-self: center;
   display: flex;
-  gap: 26px;
+  align-items: center;
+  gap: 22px;
 }
 
 .nav__links a {
@@ -298,6 +299,34 @@ body.nav-on-light .nav {
   color: var(--fg);
   opacity: 0.72;
   transition: opacity 0.3s var(--ease-out);
+}
+
+.nav__links a.nav__cta {
+  padding: 8px 16px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 11px;
+  opacity: 1;
+  transition:
+    background-color 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+}
+
+.nav__links a.nav__cta:hover {
+  opacity: 1;
+  background: #17151a;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(23, 21, 26, 0.18);
+}
+
+.nav__links a.nav__cta::after {
+  display: none;
 }
 
 .nav__links a::after {
@@ -2063,6 +2092,11 @@ textarea.field__input {
     top: var(--nav-h);
     left: 0;
     right: 0;
+    /* .nav sets a backdrop-filter, which makes it the containing block
+       for this fixed child; without these the grid would centre and
+       shrink-wrap the sheet instead of letting it span. */
+    justify-self: stretch;
+    align-items: stretch;
     flex-direction: column;
     gap: 0;
     padding: 8px var(--gutter) 22px;
@@ -2094,6 +2128,19 @@ textarea.field__input {
 
   .nav__links a::after {
     display: none;
+  }
+
+  .nav__links a.nav__cta {
+    margin: 4px 0 8px;
+    padding: 14px 18px;
+    border-radius: 2px;
+    text-align: center;
+    border-bottom: 0;
+  }
+
+  .nav__links a.nav__cta:hover {
+    transform: none;
+    box-shadow: none;
   }
 
   .nav__logo {
