@@ -32,6 +32,66 @@ const titleCase = (s) =>
     .toLowerCase()
     .replace(/(^|[\s\-/])(\p{L})/gu, (_, p, c) => p + c.toUpperCase());
 
+const COLOUR_PLACEHOLDERS = new Set(['nan', 'standard', 'std', 'none', 'null', 'n/a', '-', '']);
+
+function colourName(value, locale) {
+  const text = String(value ?? '').trim();
+  if (COLOUR_PLACEHOLDERS.has(text.toLowerCase())) return '';
+  const lower = locale === 'tr' ? text.toLocaleLowerCase('tr-TR') : text.toLowerCase();
+  return lower.replace(/(^|[\s\-/])(\p{L})/gu, (_, p, c) =>
+    p + (locale === 'tr' ? c.toLocaleUpperCase('tr-TR') : c.toUpperCase())
+  );
+}
+
+const COLOUR_PHRASES = {
+  'taş rengi': 'Stone', 'kiremit rengi': 'Brick', 'acı kahve': 'Dark Coffee',
+  'nar çiçeği': 'Coral Red', 'mint yeşil': 'Mint Green', 'petrol yeşili': 'Petrol Green',
+  'petrol mavisi': 'Petrol Blue', 'fıstık yeşili': 'Pistachio Green',
+  'kolej yeşili': 'College Green', 'safran sarı': 'Saffron Yellow',
+  'parlament mavi': 'Parliament Blue', 'saks mavi': 'Royal Blue', 'buz mavi': 'Ice Blue',
+  'vişne rengi': 'Cherry', 'gül kurusu': 'Dusty Rose', 'civciv sarı': 'Chick Yellow',
+  'çikolata kahve': 'Chocolate Brown', 'leopar desenli': 'Leopard Print',
+  'yılan desenli': 'Snake Print', 'tiger desenli': 'Tiger Print', 'cow desenli': 'Cow Print',
+  'çiçek desenli': 'Floral', 'çok renkli': 'Multicolour', grimelanj: 'Grey Melange',
+  karmelanj: 'Dark Melange', yavruağzı: 'Peach Pink', 'şeker pembesi': 'Candy Pink',
+  mandalina: 'Tangerine', 'granit yeşili': 'Granite Green', 'orta mavi': 'Medium Blue',
+  'şampanya rengi': 'Champagne', 'zebra desenli': 'Zebra Print',
+};
+
+const COLOUR_WORDS = {
+  açık: 'Light', koyu: 'Dark', neon: 'Neon', siyah: 'Black', beyaz: 'White',
+  lacivert: 'Navy', ekru: 'Ecru', bej: 'Beige', mavi: 'Blue', gri: 'Grey',
+  yeşil: 'Green', pembe: 'Pink', kahverengi: 'Brown', kahve: 'Brown', haki: 'Khaki',
+  kırmızı: 'Red', antrasit: 'Charcoal', sarı: 'Yellow', sari: 'Yellow', vizon: 'Mink',
+  bordo: 'Burgundy', mor: 'Purple', turuncu: 'Orange', lila: 'Lilac', krem: 'Cream',
+  turkuaz: 'Turquoise', hardal: 'Mustard', somon: 'Salmon', fuşya: 'Fuchsia',
+  mürdüm: 'Plum', pudra: 'Powder Pink', taba: 'Tan', füme: 'Smoke', indigo: 'Indigo',
+  lime: 'Lime', vanilya: 'Vanilla', şeftali: 'Peach', desenli: 'Patterned',
+  çizgili: 'Striped', baskılı: 'Printed', puantiyeli: 'Polka Dot', leopar: 'Leopard',
+  grimelanj: 'Grey Melange', taşlı: 'Stone-Set', karamel: 'Caramel', zebra: 'Zebra',
+};
+
+const COLOUR_SPLIT = /(\s*[/|–]\s*|\s*-\s*)/;
+
+function translatePart(part) {
+  const key = part.toLocaleLowerCase('tr-TR').trim();
+  if (!key) return part;
+  if (COLOUR_PHRASES[key]) return COLOUR_PHRASES[key];
+
+  const words = key.split(/\s+/);
+  const english = words.map((w) => COLOUR_WORDS[w]);
+  if (english.every(Boolean)) return english.join(' ');
+  return part;
+}
+
+function colourToEnglish(tr) {
+  if (!tr) return tr;
+  return tr
+    .split(COLOUR_SPLIT)
+    .map((chunk) => (COLOUR_SPLIT.test(chunk) ? chunk : translatePart(chunk)))
+    .join('');
+}
+
 function modelName(p) {
   const brandWords = p.brand.split(' ').length;
   const token = p.title_en.split(/\s+/)[brandWords] || '';
@@ -75,14 +135,23 @@ const products = sorted.map((p) => {
   push(p.secondary_image);
   (p.gallery_images || []).forEach(push);
 
-  const colors = (p.colors || []).map((c) => {
+  const seenColours = new Set();
+  const colors = (p.colors || []).flatMap((c) => {
+    const tr = colourName(c.color_tr, 'tr') || colourName(c.color_en, 'en');
+    let en = colourName(c.color_en, 'en') || tr;
+    if (!en && !tr) return [];
+    if (en === tr) en = colourToEnglish(tr);
+    const key = tr.toLocaleLowerCase('tr-TR');
+    if (seenColours.has(key)) return [];
+    seenColours.add(key);
+
     const img = shortenUrl(c.image);
     let idx = gallery.indexOf(img);
     if (idx === -1 && img) {
       gallery.push(img);
       idx = gallery.length - 1;
     }
-    return [c.color_en || c.color_tr || '', c.color_tr || c.color_en || '', idx];
+    return [[en, tr, idx]];
   });
 
   return {

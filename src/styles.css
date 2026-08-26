@@ -1131,6 +1131,66 @@ textarea.field__input {
   color: var(--fg-dim);
 }
 
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  margin-top: 2px;
+}
+
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+
+.swatch__dot {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(23, 21, 26, 0.22);
+}
+
+.swatch--nameonly .swatch__name::before {
+  content: '·';
+  margin-right: 4px;
+  opacity: 0.5;
+}
+
+.swatch--more {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.swatches--modal {
+  gap: 8px 16px;
+  margin-bottom: 4px;
+}
+
+.swatches--modal .swatch {
+  font-size: 12px;
+  color: var(--fg);
+}
+
+.swatches--modal .swatch__dot {
+  width: 15px;
+  height: 15px;
+}
+
+.modal__label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  margin-top: 4px;
+}
+
 .product__foot {
   margin-top: auto;
   padding-top: 12px;

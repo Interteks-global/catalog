@@ -46,6 +46,8 @@ Two rules run through the whole build:
   which ships both languages per field.
 - **Catalogue** — brand tabs, live search, category / line / size filters, three sort orders,
   24-at-a-time paging, and a product detail overlay with a gallery, colours and sizes.
+- **Colour swatches** — every card lists its colours by name with a hex dot beside each, four
+  on the card and the full set in the detail overlay. See [Colours](#colours).
 - **Request list** — add models with a quantity, then download the list as `.xlsx` or `.csv`,
   copy it as text, or open it pre-filled in your own mail client. Persists in `localStorage`.
 - **Section animations** (all below the hero, all fire once):
@@ -86,6 +88,25 @@ It reads the `<script id="catalog-raw-data">` JSON island out of that file and w
 prefix stripped, descriptions and categories de-duplicated into lookup tables, and at most six
 gallery images per model. Re-run it whenever the export changes; nothing else in the build
 touches the source file.
+
+### Colours
+
+The export's colour names needed work before they could be shown. The build step title-cases
+them (BEYAZ, beyaz and Beyaz all become Beyaz), drops the placeholders the source used for
+"not recorded" (`nan`, `Standard`), and de-duplicates what is left per model.
+
+About 15% of names had been left untranslated in the English field, and most of those were
+compounds of words the export *had* translated elsewhere — Açık Bej, Siyah - Beyaz, Mavi
+Çizgili. `colourToEnglish()` translates whole phrases first, then falls back to word-by-word
+over a modifier/base dictionary, which takes the untranslated share from 15.6% to 0.4%.
+
+`src/colours.js` turns a name into a swatch. It maps roughly a hundred colour words to hex,
+splits compounds on `/` and `-` to render a conic-gradient dot with one band per part, and
+strips pattern qualifiers so "Pembe Baskılı" still reads as pink. **A name it cannot place
+gets no dot at all** — 97.7% of colour instances get one, and the rest are pattern
+descriptors (Desenli, Çok Renkli, Leopar Desenli) where a single flat colour would be a lie.
+The name is always printed beside the dot, so the swatch is a convenience and never the only
+information.
 
 Images are served from the source CDN with an `mnresize/` prefix — `500/750` in the grid,
 `1000/1500` in the detail overlay — so a card costs ~45 kB instead of ~250 kB. The sixteen

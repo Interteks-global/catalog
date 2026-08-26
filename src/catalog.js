@@ -1,6 +1,7 @@
 import { t, getLang, onLangChange } from './i18n.js';
 import { addItem, openCart } from './cart.js';
 import { lockScroll, unlockScroll } from './scroll-lock.js';
+import { swatchStops, swatchStyle } from './colours.js';
 
 const DATA_URL = 'data/products.json';
 const PAGE_SIZE = 24;
@@ -92,6 +93,51 @@ const cardObserver = new IntersectionObserver(
   { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
 );
 
+const CARD_SWATCH_LIMIT = 4;
+
+const colourLabel = (colour) => (isTr() ? colour[1] : colour[0]) || colour[0] || colour[1];
+
+function swatchNode(colour) {
+  const li = document.createElement('li');
+  li.className = 'swatch';
+
+  const stops = swatchStops(colour[0], colour[1]);
+  if (stops) {
+    const dot = document.createElement('span');
+    dot.className = 'swatch__dot';
+    dot.setAttribute('style', swatchStyle(stops));
+    li.appendChild(dot);
+  } else {
+    li.classList.add('swatch--nameonly');
+  }
+
+  const name = document.createElement('span');
+  name.className = 'swatch__name';
+  name.textContent = colourLabel(colour);
+  li.appendChild(name);
+  return li;
+}
+
+function fillSwatches(list, colours, limit) {
+  const shown = limit ? colours.slice(0, limit) : colours;
+  list.replaceChildren(...shown.map(swatchNode));
+
+  const hidden = colours.length - shown.length;
+  if (hidden > 0) {
+    const more = document.createElement('li');
+    more.className = 'swatch swatch--more';
+    more.textContent = `+${hidden}`;
+    list.appendChild(more);
+  }
+
+  list.hidden = colours.length === 0;
+  list.setAttribute(
+    'aria-label',
+    `${t('cat.colours')}: ${colours.map(colourLabel).join(', ')}`
+  );
+  list.title = colours.map(colourLabel).join(' · ');
+}
+
 function card(product, index) {
   const li = document.createElement('li');
   li.className = 'product';
@@ -112,6 +158,7 @@ function card(product, index) {
     <div class="product__meta">
       <h3 class="product__name"></h3>
       <p class="product__cat"></p>
+      <ul class="swatches" role="list"></ul>
       <div class="product__foot">
         <span class="product__moq"></span>
         <button class="product__add" type="button" data-add></button>
@@ -122,6 +169,7 @@ function card(product, index) {
   li.querySelector('.product__name').textContent = product.n;
   li.querySelector('.product__cat').textContent =
     `${genderName(product)} · ${categoryName(product)}`;
+  fillSwatches(li.querySelector('.swatches'), product.k, CARD_SWATCH_LIMIT);
   li.querySelector('.product__moq').textContent = product.m
     ? `${t('cat.moq')} ${t('cat.moqUnit', { n: product.m })}`
     : '';
@@ -216,6 +264,9 @@ function openModal(product) {
       return btn;
     })
   );
+
+  fillSwatches(dom.modalSwatches, product.k, 0);
+  dom.modalSwatches.previousElementSibling.hidden = product.k.length === 0;
 
   dom.modalColour.replaceChildren(
     new Option(t('modal.anyColour'), '-1'),
@@ -507,6 +558,7 @@ export function initCatalog() {
     modalWeight: document.querySelector('[data-modal-weight]'),
     modalColour: document.querySelector('[data-modal-colour]'),
     modalSize: document.querySelector('[data-modal-size]'),
+    modalSwatches: document.querySelector('[data-modal-swatches]'),
     modalQty: document.querySelector('[data-modal-qty]'),
     modalAdd: document.querySelector('[data-modal-add]'),
   };
