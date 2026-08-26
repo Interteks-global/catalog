@@ -1,15 +1,3 @@
-/* ==================================================================
-   xlsx — a minimal, dependency-free .xlsx writer.
-
-   An .xlsx file is a ZIP of XML parts. We only ever write one sheet of
-   inline strings and numbers, so the whole format collapses to five
-   small XML documents packed with the ZIP "stored" method (no
-   compression) — which needs nothing but a CRC-32 table.
-
-   Excel, LibreOffice, Numbers and Google Sheets all open the result.
-================================================================== */
-
-/* ---------- CRC-32 ---------- */
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);
   for (let i = 0; i < 256; i++) {
@@ -26,7 +14,6 @@ function crc32(bytes) {
   return (c ^ 0xffffffff) >>> 0;
 }
 
-/* ---------- ZIP (stored entries only) ---------- */
 function dosDateTime(date) {
   const time =
     (date.getHours() << 11) | (date.getMinutes() << 5) | (Math.floor(date.getSeconds() / 2) & 0x1f);
@@ -71,26 +58,8 @@ function zip(files, date) {
   for (const e of entries) {
     e.offset = offset;
     e.crc = crc32(e.data);
-    u32(0x04034b50); // local file header
-    u16(20); // version needed
-    u16(0x0800); // flags — names and inline strings are UTF-8
-    u16(0); // method: stored
-    u16(time);
-    u16(day);
-    u32(e.crc);
-    u32(e.data.length); // compressed size
-    u32(e.data.length); // uncompressed size
-    u16(e.nameBytes.length);
-    u16(0); // extra field length
-    raw(e.nameBytes);
-    raw(e.data);
-  }
-
-  const centralStart = offset;
-  for (const e of entries) {
-    u32(0x02014b50); // central directory header
-    u16(20); // version made by
-    u16(20); // version needed
+    u32(0x04034b50);
+    u16(20);
     u16(0x0800);
     u16(0);
     u16(time);
@@ -99,16 +68,34 @@ function zip(files, date) {
     u32(e.data.length);
     u32(e.data.length);
     u16(e.nameBytes.length);
-    u16(0); // extra
-    u16(0); // comment
-    u16(0); // disk number
-    u16(0); // internal attrs
-    u32(0); // external attrs
+    u16(0);
+    raw(e.nameBytes);
+    raw(e.data);
+  }
+
+  const centralStart = offset;
+  for (const e of entries) {
+    u32(0x02014b50);
+    u16(20);
+    u16(20);
+    u16(0x0800);
+    u16(0);
+    u16(time);
+    u16(day);
+    u32(e.crc);
+    u32(e.data.length);
+    u32(e.data.length);
+    u16(e.nameBytes.length);
+    u16(0);
+    u16(0);
+    u16(0);
+    u16(0);
+    u32(0);
     u32(e.offset);
     raw(e.nameBytes);
   }
 
-  u32(0x06054b50); // end of central directory
+  u32(0x06054b50);
   u16(0);
   u16(0);
   u16(entries.length);
@@ -122,8 +109,6 @@ function zip(files, date) {
   });
 }
 
-/* ---------- XML ---------- */
-/* XML 1.0 has no representation at all for these, so they are dropped. */
 const CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g;
 
 const escapeXml = (value) =>
@@ -133,7 +118,6 @@ const escapeXml = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;')
-    /* XML 1.0 forbids most control characters outright */
     .replace(CONTROL_CHARS, '');
 
 function columnName(index) {
@@ -156,17 +140,6 @@ function cell(ref, value, bold) {
   return `<c r="${ref}"${style} t="inlineStr"><is><t xml:space="preserve">${text}</t></is></c>`;
 }
 
-/**
- * Build a one-sheet workbook.
- *
- * @param {object}   options
- * @param {string}   options.sheetName
- * @param {string[]} options.headers    first row, rendered bold
- * @param {Array<Array<string|number>>} options.rows
- * @param {number[]} [options.widths]   column widths in characters
- * @param {Date}     [options.date]
- * @returns {Blob}
- */
 export function buildXlsx({ sheetName = 'Sheet1', headers = [], rows = [], widths, date }) {
   const stamp = date instanceof Date && !Number.isNaN(date.valueOf()) ? date : new Date();
   const allRows = headers.length ? [headers, ...rows] : rows;
@@ -232,7 +205,6 @@ export function buildXlsx({ sheetName = 'Sheet1', headers = [], rows = [], width
         '</Relationships>',
     },
     {
-      /* two fonts (regular, bold) so style s="1" can render the header row */
       name: 'xl/styles.xml',
       content:
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +

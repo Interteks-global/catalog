@@ -1,13 +1,3 @@
-/* ==================================================================
-   cart — the request list.
-
-   A buyer collects models, sets quantities, then either downloads the
-   list (.xlsx / .csv) or hands it to their own mail client.
-
-   Nothing price- or stock-related exists here: the catalogue data
-   carries neither, so neither can leak into an export or an e-mail.
-================================================================== */
-
 import { t, getLang, onLangChange } from './i18n.js';
 import { lockScroll, unlockScroll } from './scroll-lock.js';
 import { buildXlsx } from './xlsx.js';
@@ -15,19 +5,12 @@ import { buildXlsx } from './xlsx.js';
 const RECIPIENT = 'bilgiislem@internettekstil.com.tr';
 
 const STORAGE_KEY = 'itg-request-list';
-/* Mail clients and Windows both choke on very long mailto: URLs, so the
-   body carries at most this many characters of item lines; anything
-   past it becomes a "download the file and attach it" note. */
 const MAILTO_BODY_BUDGET = 1400;
 
-/** @type {Array<{key,id,name,brand,cat,gender,moq,weight,colour,size,qty,image}>} */
 let items = [];
 
 let dom = null;
 
-/* ------------------------------------------------------------------
-   Persistence
------------------------------------------------------------------- */
 function load() {
   try {
     const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -43,7 +26,6 @@ function save() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   } catch {
-    /* quota or private mode — the list still works for this session */
   }
 }
 
@@ -52,18 +34,10 @@ function emit() {
   render();
 }
 
-/* ------------------------------------------------------------------
-   Items
------------------------------------------------------------------- */
 const totalUnits = () => items.reduce((sum, it) => sum + it.qty, 0);
 
 const itemKey = (id, colour, size) => `${id}|${colour || ''}|${size || ''}`;
 
-/**
- * @param {object} entry  id, name, brand, cat: [en, tr], gender: [en, tr],
- *                        moq, weight, colour: [en, tr], size, image
- * @param {number} qty
- */
 export function addItem(entry, qty = 1) {
   const colourEn = entry.colour?.[0] || '';
   const key = itemKey(entry.id, colourEn, entry.size);
@@ -108,9 +82,6 @@ function clearCart() {
   emit();
 }
 
-/* ------------------------------------------------------------------
-   Export — table shared by .xlsx and .csv
------------------------------------------------------------------- */
 const localised = (pair) => (Array.isArray(pair) ? pair[getLang() === 'tr' ? 1 : 0] || pair[0] : pair || '');
 
 function tableHeaders() {
@@ -181,7 +152,6 @@ const csvCell = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`;
 function exportCsv() {
   if (!items.length) return false;
   const lines = [tableHeaders(), ...tableRows()].map((row) => row.map(csvCell).join(','));
-  /* BOM so Excel reads the Turkish characters as UTF-8 */
   const blob = new Blob(['﻿' + lines.join('\r\n') + '\r\n'], {
     type: 'text/csv;charset=utf-8',
   });
@@ -189,9 +159,6 @@ function exportCsv() {
   return true;
 }
 
-/* ------------------------------------------------------------------
-   E-mail — handed to the visitor's own mail client
------------------------------------------------------------------- */
 function contactBlock(contact) {
   return [
     `${t('cart.name')}: ${contact.name}`,
@@ -214,7 +181,6 @@ function itemLine(it, index) {
   return `${index + 1}. ${parts.join(' · ')} — ${t('col.qty')}: ${it.qty}`;
 }
 
-/** The full, untruncated plain-text list — used by "copy as text". */
 function buildMailBody(contact, { budget = Infinity } = {}) {
   const head = [
     t('export.title'),
@@ -257,9 +223,6 @@ function buildMailtoUrl(contact) {
   return { url, truncated };
 }
 
-/* ------------------------------------------------------------------
-   Drawer UI
------------------------------------------------------------------- */
 function itemNode(it) {
   const li = document.createElement('li');
   li.className = 'cart-item';
@@ -386,7 +349,6 @@ export function initCart() {
     if (event.key === 'Escape' && drawer.classList.contains('is-open')) closeCart();
   });
 
-  /* quantity, removal — delegated so re-renders need no rebinding */
   dom.list.addEventListener('click', (event) => {
     const row = event.target.closest('.cart-item');
     if (!row) return;
@@ -426,8 +388,6 @@ export function initCart() {
       await navigator.clipboard.writeText(text);
       setStatus(t('cart.copied'), 'ok');
     } catch {
-      /* clipboard blocked (insecure origin, permission) — show the text
-         so the visitor can select and copy it by hand */
       window.prompt(t('cart.copy'), text);
     }
   });

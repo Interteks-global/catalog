@@ -1,13 +1,3 @@
-/* ==================================================================
-   catalog — brand tabs, filters, grid, product detail.
-
-   The data file (public/data/products.json) is produced by
-   tools/build-catalog.mjs. It carries no price and no stock: the build
-   step sorts the array by stock, high first, and then drops the figure,
-   so "Featured" order is stock order and the number itself never
-   reaches the browser.
-================================================================== */
-
 import { t, getLang, onLangChange } from './i18n.js';
 import { addItem, openCart } from './cart.js';
 import { lockScroll, unlockScroll } from './scroll-lock.js';
@@ -20,9 +10,7 @@ const DETAIL_IMAGE = 'mnresize/1000/1500/';
 let db = null;
 let dom = null;
 
-/** every product, decorated with a search haystack */
 let all = [];
-/** the current filter result */
 let visible = [];
 let shown = 0;
 
@@ -35,9 +23,6 @@ const filters = {
   sort: 'featured',
 };
 
-/* ------------------------------------------------------------------
-   Helpers
------------------------------------------------------------------- */
 const isTr = () => getLang() === 'tr';
 
 const imageUrl = (path, variant) => (path ? db.cdn + variant + path : '');
@@ -49,14 +34,11 @@ const genderName = (product) =>
 
 const brandName = (product) => db.brands[product.b];
 
-/* CSS uppercasing follows the element's language, and Turkish maps i → İ.
-   The labels are proper nouns, so they are pinned to English. */
 function setBrandText(el, text) {
   el.lang = 'en';
   el.textContent = text;
 }
 
-/** Turkish-aware collation for the A–Z sorts. */
 const collator = () => new Intl.Collator(getLang(), { sensitivity: 'base', numeric: true });
 
 function sizeRank(size) {
@@ -67,9 +49,6 @@ function sizeRank(size) {
   return Number.isFinite(numeric) ? 100 + numeric : 900;
 }
 
-/* ------------------------------------------------------------------
-   Filtering
------------------------------------------------------------------- */
 function applyFilters() {
   const query = filters.query.trim().toLowerCase();
 
@@ -102,9 +81,6 @@ function updateCount() {
   dom.empty.hidden = n > 0;
 }
 
-/* ------------------------------------------------------------------
-   Grid
------------------------------------------------------------------- */
 const cardObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -169,13 +145,9 @@ function renderMore() {
   dom.more.hidden = shown >= visible.length;
   dom.more.textContent = t('cat.loadMore');
 
-  /* the page just got taller — let the scroll-driven animations remeasure */
   document.dispatchEvent(new CustomEvent('catalog:layout'));
 }
 
-/* ------------------------------------------------------------------
-   Cart hand-off
------------------------------------------------------------------- */
 function entryFor(product, { colourIndex = -1, size = '' } = {}) {
   const colour = colourIndex >= 0 && product.k[colourIndex] ? product.k[colourIndex] : ['', ''];
   const imageIndex = colour[2] >= 0 ? colour[2] : 0;
@@ -205,9 +177,6 @@ function flashAdded(button) {
   }, 1400);
 }
 
-/* ------------------------------------------------------------------
-   Product detail
------------------------------------------------------------------- */
 let modalProduct = null;
 let modalImage = 0;
 let modalLastFocus = null;
@@ -264,8 +233,6 @@ function openModal(product) {
 
   paintModalImage();
 
-  /* relabel() re-opens the modal in place after a language switch, so
-     only take a scroll lock the first time it actually opens. */
   dom.modal.classList.add('is-open');
   dom.modal.setAttribute('aria-hidden', 'false');
   if (!wasOpen) {
@@ -290,9 +257,6 @@ function stepModalImage(delta) {
   paintModalImage();
 }
 
-/* ------------------------------------------------------------------
-   Filter controls
------------------------------------------------------------------- */
 function fillBrandTabs() {
   const tabs = [{ label: t('cat.brandAll'), value: -1 }].concat(
     db.brands.map((name, i) => ({ label: name, value: i }))
@@ -322,7 +286,6 @@ function fillBrandTabs() {
   );
 }
 
-/** Categories and sizes are drawn from whatever the brand filter leaves. */
 function fillDependentSelects() {
   const pool = filters.brand === -1 ? all : all.filter((p) => p.b === filters.brand);
 
@@ -409,7 +372,6 @@ function bindControls() {
 
   dom.more.addEventListener('click', renderMore);
 
-  /* card clicks — delegated, so newly loaded pages need no wiring */
   dom.grid.addEventListener('click', (event) => {
     const li = event.target.closest('.product');
     if (!li) return;
@@ -425,7 +387,6 @@ function bindControls() {
     if (event.target.closest('.product__open')) openModal(product);
   });
 
-  /* modal */
   dom.modalClose.addEventListener('click', closeModal);
   dom.modal.querySelector('[data-modal-backdrop]').addEventListener('click', closeModal);
   dom.modal.querySelector('[data-modal-prev]').addEventListener('click', () => stepModalImage(-1));
@@ -462,9 +423,6 @@ function bindControls() {
   });
 }
 
-/* ------------------------------------------------------------------
-   Boot
------------------------------------------------------------------- */
 function buildSearchIndex() {
   all = db.products.map((p) => ({
     ...p,
@@ -482,7 +440,6 @@ function buildSearchIndex() {
   }));
 }
 
-/** Re-label everything that came from the dictionary or the data file. */
 function relabel() {
   fillBrandTabs();
   fillDependentSelects();
@@ -554,8 +511,6 @@ export function initCatalog() {
     modalAdd: document.querySelector('[data-modal-add]'),
   };
 
-  /* 3.7k models is a ~900 kB download — hold it back until the visitor
-     is heading for the catalogue rather than competing with the hero. */
   const trigger = new IntersectionObserver(
     (entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;

@@ -1,21 +1,9 @@
-/* ==================================================================
-   i18n — two languages, English first.
-
-   Static copy lives in DICT below and is applied to any element
-   carrying data-i18n (text) or data-i18n-attr (attributes, given as
-   "attribute:key" pairs separated by commas).
-
-   Product copy is NOT here — it comes from the catalogue data, which
-   ships both an English and a Turkish string per field.
-================================================================== */
-
-export const LANGS = ['en', 'tr'];
-export const DEFAULT_LANG = 'en';
+const LANGS = ['en', 'tr'];
+const DEFAULT_LANG = 'en';
 const STORAGE_KEY = 'itg-lang';
 
 const DICT = {
   en: {
-    /* nav */
     'nav.brandAlt': 'Interteks Global',
     'nav.house': 'Wholesale & export',
     'nav.manifesto': 'House',
@@ -29,7 +17,6 @@ const DICT = {
     'nav.cartOpen': 'Open request list',
     'nav.menu': 'Menu',
 
-    /* hero */
     'hero.vol': 'Vol. 01 — Interteks Global',
     'hero.coords': '37.7648° N, 38.2786° E',
     'hero.index': 'Three brands · 3,692 models',
@@ -42,7 +29,6 @@ const DICT = {
     'hero.scroll': 'Scroll',
     'hero.signoff': 'Adıyaman · est. 1993',
 
-    /* I — house */
     'manifesto.label': 'House · Chapter I',
     'manifesto.headline': 'Everyone has a story. We weave the cloth it is <em>told</em> in.',
     'manifesto.p1':
@@ -55,7 +41,6 @@ const DICT = {
     'manifesto.stat4': 'Integrated line',
     'manifesto.caption': 'From the current season',
 
-    /* II — practice */
     'practice.label': 'Practice · Chapter II',
     'practice.headline': 'Five disciplines under <em>one</em> roof.',
     'practice.r1.name': 'Spinning',
@@ -80,7 +65,6 @@ const DICT = {
     'practice.r5.meta': 'Cut · Sew · Ship',
     'practice.caption': 'Woven, printed, finished in-house',
 
-    /* III — brands */
     'field.label': 'Brands · Chapter III',
     'field.headline': 'Three labels, one <em>thread.</em>',
     'field.c1.title': 'Grimelange',
@@ -97,7 +81,6 @@ const DICT = {
     'field.c3.tag': 'Linen · 180 gsm',
     'field.browse': 'Browse the catalogue',
 
-    /* IV — catalogue */
     'cat.label': 'Catalogue · Chapter IV',
     'cat.headline': 'The whole <em>book,</em> open.',
     'cat.intro':
@@ -127,15 +110,12 @@ const DICT = {
     'cat.moq': 'Min. order',
     'cat.moqUnit': '{n} pcs',
     'cat.weight': 'Unit weight',
-    'cat.colours': 'Colours',
-    'cat.sizes': 'Sizes',
     'cat.code': 'Model code',
     'cat.viewDetail': 'View details',
     'cat.women': "Women's",
     'cat.men': "Men's",
     'cat.unisex': 'Unisex',
 
-    /* product modal */
     'modal.close': 'Close',
     'modal.prev': 'Previous image',
     'modal.next': 'Next image',
@@ -144,9 +124,7 @@ const DICT = {
     'modal.chooseSize': 'Size',
     'modal.anyColour': 'Any / to be confirmed',
     'modal.anySize': 'Full size run',
-    'modal.about': 'About this model',
 
-    /* V — approach */
     'approach.label': 'Approach · Chapter V',
     'approach.headline': 'Four passes of the <em>shuttle.</em>',
     'approach.s1.title': 'Cotton',
@@ -163,7 +141,6 @@ const DICT = {
       'Cut, sewn, checked. Affordable and sustainable are not a trade-off when the whole chain is yours to balance.',
     'approach.caption': 'Finishing, chapter V',
 
-    /* VI — contact */
     'contact.label': 'Contact · Chapter VI',
     'contact.headline': 'Tell us your story. We will bring the <em>cloth.</em>',
     'contact.mill': 'Mill &amp; studio',
@@ -172,12 +149,10 @@ const DICT = {
     'contact.service': 'Service',
     'contact.serviceText': 'Support around the clock<br />Worldwide wholesale &amp; export',
 
-    /* footer */
     'footer.copy': '© 2026 Interteks Global',
     'footer.tagline': 'Cotton · Thread · Cloth',
     'footer.top': 'Back to top ↑',
 
-    /* cart drawer */
     'cart.title': 'Request list',
     'cart.close': 'Close request list',
     'cart.empty': 'Your request list is empty. Add models from the catalogue.',
@@ -202,7 +177,6 @@ const DICT = {
     'cart.country': 'Country',
     'cart.note': 'Note',
     'cart.notePlaceholder': 'Lead time, packaging, labelling, anything else…',
-    'cart.required': 'required',
     'cart.send': 'Open e-mail',
     'cart.copy': 'Copy list as text',
     'cart.copied': 'Copied',
@@ -214,7 +188,6 @@ const DICT = {
     'cart.longList':
       'The list is long, so the e-mail carries a summary. Download the Excel file above and attach it to the message.',
 
-    /* export column headings */
     'col.no': 'No',
     'col.brand': 'Brand',
     'col.name': 'Model',
@@ -229,11 +202,9 @@ const DICT = {
     'col.image': 'Image',
     'export.title': 'Request list — Interteks Global',
     'export.date': 'Date',
-    'export.contact': 'Contact',
   },
 
   tr: {
-    /* nav */
     'nav.brandAlt': 'Interteks Global',
     'nav.house': 'Toptan & ihracat',
     'nav.manifesto': 'Kuruluş',
@@ -247,7 +218,6 @@ const DICT = {
     'nav.cartOpen': 'Talep listesini aç',
     'nav.menu': 'Menü',
 
-    /* hero */
     'hero.vol': 'Cilt 01 — Interteks Global',
     'hero.coords': '37.7648° K, 38.2786° D',
     'hero.index': 'Üç marka · 3.692 model',
@@ -260,7 +230,6 @@ const DICT = {
     'hero.scroll': 'Kaydır',
     'hero.signoff': 'Adıyaman · 1993’ten beri',
 
-    /* I — house */
     'manifesto.label': 'Kuruluş · Bölüm I',
     'manifesto.headline':
       'Herkesin bir hikâyesi var. Biz o hikâyenin <em>anlatıldığı</em> kumaşı dokuyoruz.',
@@ -274,7 +243,6 @@ const DICT = {
     'manifesto.stat4': 'Entegre hat',
     'manifesto.caption': 'Bu sezondan',
 
-    /* II — practice */
     'practice.label': 'Üretim · Bölüm II',
     'practice.headline': '<em>Tek</em> çatı altında beş disiplin.',
     'practice.r1.name': 'İplik eğirme',
@@ -299,7 +267,6 @@ const DICT = {
     'practice.r5.meta': 'Kesim · Dikim · Sevk',
     'practice.caption': 'Kendi bünyemizde dokunur, basılır, terbiye edilir',
 
-    /* III — brands */
     'field.label': 'Markalar · Bölüm III',
     'field.headline': 'Üç marka, tek <em>iplik.</em>',
     'field.c1.title': 'Grimelange',
@@ -316,7 +283,6 @@ const DICT = {
     'field.c3.tag': 'Keten · 180 gsm',
     'field.browse': 'Kataloğa göz atın',
 
-    /* IV — catalogue */
     'cat.label': 'Katalog · Bölüm IV',
     'cat.headline': 'Bütün <em>defter,</em> açık.',
     'cat.intro':
@@ -346,15 +312,12 @@ const DICT = {
     'cat.moq': 'Min. sipariş',
     'cat.moqUnit': '{n} adet',
     'cat.weight': 'Birim ağırlık',
-    'cat.colours': 'Renkler',
-    'cat.sizes': 'Bedenler',
     'cat.code': 'Model kodu',
     'cat.viewDetail': 'Detayları gör',
     'cat.women': 'Kadın',
     'cat.men': 'Erkek',
     'cat.unisex': 'Unisex',
 
-    /* product modal */
     'modal.close': 'Kapat',
     'modal.prev': 'Önceki görsel',
     'modal.next': 'Sonraki görsel',
@@ -363,9 +326,7 @@ const DICT = {
     'modal.chooseSize': 'Beden',
     'modal.anyColour': 'Farketmez / sonra belirlenecek',
     'modal.anySize': 'Tam beden serisi',
-    'modal.about': 'Bu model hakkında',
 
-    /* V — approach */
     'approach.label': 'Yaklaşım · Bölüm V',
     'approach.headline': 'Mekiğin <em>dört</em> geçişi.',
     'approach.s1.title': 'Pamuk',
@@ -382,7 +343,6 @@ const DICT = {
       'Kesilir, dikilir, kontrol edilir. Zincirin tamamı sizin elinizdeyken erişilebilirlik ile sürdürülebilirlik bir ödünleşme değildir.',
     'approach.caption': 'Terbiye, bölüm V',
 
-    /* VI — contact */
     'contact.label': 'İletişim · Bölüm VI',
     'contact.headline': 'Bize hikâyenizi anlatın. Kumaşı biz getirelim.',
     'contact.mill': 'Fabrika &amp; atölye',
@@ -391,12 +351,10 @@ const DICT = {
     'contact.service': 'Hizmet',
     'contact.serviceText': 'Günün her saati destek<br />Dünya geneline toptan &amp; ihracat',
 
-    /* footer */
     'footer.copy': '© 2026 Interteks Global',
     'footer.tagline': 'Pamuk · İplik · Kumaş',
     'footer.top': 'Başa dön ↑',
 
-    /* cart drawer */
     'cart.title': 'Talep listesi',
     'cart.close': 'Talep listesini kapat',
     'cart.empty': 'Talep listeniz boş. Katalogdan model ekleyin.',
@@ -421,7 +379,6 @@ const DICT = {
     'cart.country': 'Ülke',
     'cart.note': 'Not',
     'cart.notePlaceholder': 'Termin, ambalaj, etiketleme, diğer…',
-    'cart.required': 'zorunlu',
     'cart.send': 'E-postayı aç',
     'cart.copy': 'Listeyi metin olarak kopyala',
     'cart.copied': 'Kopyalandı',
@@ -433,7 +390,6 @@ const DICT = {
     'cart.longList':
       'Liste uzun olduğu için e-postaya bir özet kondu. Yukarıdaki Excel dosyasını indirip mesaja ekleyin.',
 
-    /* export column headings */
     'col.no': 'Sıra',
     'col.brand': 'Marka',
     'col.name': 'Model',
@@ -448,13 +404,9 @@ const DICT = {
     'col.image': 'Görsel',
     'export.title': 'Talep listesi — Interteks Global',
     'export.date': 'Tarih',
-    'export.contact': 'İletişim',
   },
 };
 
-/* ------------------------------------------------------------------
-   State
------------------------------------------------------------------- */
 let current = DEFAULT_LANG;
 const listeners = new Set();
 
@@ -471,7 +423,6 @@ export function getLang() {
   return current;
 }
 
-/** Translate a key. `vars` fills {placeholders}. Falls back to English, then the key. */
 export function t(key, vars) {
   let value = DICT[current][key] ?? DICT[DEFAULT_LANG][key] ?? key;
   if (vars) {
@@ -482,19 +433,12 @@ export function t(key, vars) {
   return value;
 }
 
-/** Subscribe to language changes; returns an unsubscribe function. */
 export function onLangChange(fn) {
   listeners.add(fn);
   return () => listeners.delete(fn);
 }
 
-/* ------------------------------------------------------------------
-   Applying the dictionary to the DOM
-
-   data-i18n           → innerHTML (copy contains <em>, <br> markup)
-   data-i18n-attr      → "aria-label:nav.cart, placeholder:cat.search"
------------------------------------------------------------------- */
-export function applyTranslations(root = document) {
+function applyTranslations(root = document) {
   root.querySelectorAll('[data-i18n]').forEach((el) => {
     el.innerHTML = t(el.dataset.i18n);
   });
@@ -507,7 +451,7 @@ export function applyTranslations(root = document) {
   });
 }
 
-export function setLang(lang, { persist = true } = {}) {
+function setLang(lang, { persist = true } = {}) {
   if (!LANGS.includes(lang) || lang === current) return;
   current = lang;
 
@@ -515,7 +459,6 @@ export function setLang(lang, { persist = true } = {}) {
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {
-      /* private mode — the choice simply does not survive a reload */
     }
   }
 

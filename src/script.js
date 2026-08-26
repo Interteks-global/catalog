@@ -1,9 +1,3 @@
-/* ==================================================================
-   Interteks Global — entry
-   Three.js spiral archive · Lenis smooth scroll · GSAP section motion
-   plus the catalogue, request list and language switch.
-================================================================== */
-
 import './styles.css';
 import * as THREE from 'three';
 import Lenis from 'lenis';
@@ -36,9 +30,6 @@ const CONFIG = {
   spiralOffsetY: -2.0,
 };
 
-/* ------------------------------------------------------------------
-   1. DOM + state
------------------------------------------------------------------- */
 const hero = document.querySelector('.hero');
 
 const state = {
@@ -46,7 +37,6 @@ const state = {
   width: hero.clientWidth,
   height: hero.clientHeight,
   scrollProgress: 0,
-  scrollVelocity: 0,
   spinVelocity: 0,
   targetCameraY: 0,
   currentCameraY: 0,
@@ -58,9 +48,6 @@ const state = {
   currentTiltZ: 0,
 };
 
-/* ------------------------------------------------------------------
-   2. Lenis — sole scroll source
------------------------------------------------------------------- */
 gsap.registerPlugin(ScrollTrigger);
 
 const lenis = new Lenis({
@@ -72,14 +59,12 @@ const lenis = new Lenis({
 
 lenis.on('scroll', ({ scroll, limit, velocity }) => {
   state.scrollProgress = Math.min(scroll / Math.max(limit, 1), 1);
-  state.scrollVelocity = velocity;
   state.spinVelocity +=
     velocity * CONFIG.scrollRotationMultiplier * CONFIG.scrollMultiplier;
 });
 
 lenis.on('scroll', ScrollTrigger.update);
 
-// Overlays (product detail, request list) freeze the page behind them.
 registerScrollLock((locked) => (locked ? lenis.stop() : lenis.start()));
 
 function lenisLoop(time) {
@@ -88,7 +73,6 @@ function lenisLoop(time) {
 }
 requestAnimationFrame(lenisLoop);
 
-// In-page anchors go through Lenis so the hero/camera stay in sync.
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]');
   if (!link) return;
@@ -99,15 +83,11 @@ document.addEventListener('click', (event) => {
   if (!target) return;
 
   event.preventDefault();
-  // An overlay holds a scroll lock; let go of it before moving the page.
   closeCart();
   closeNav();
   lenis.scrollTo(target, { offset: 0 });
 });
 
-/* ------------------------------------------------------------------
-   2b. Nav — mobile menu
------------------------------------------------------------------- */
 const navToggle = document.querySelector('[data-nav-toggle]');
 
 function closeNav() {
@@ -121,10 +101,6 @@ navToggle?.addEventListener('click', () => {
   navToggle.setAttribute('aria-expanded', String(open));
 });
 
-/* ------------------------------------------------------------------
-   3. Headline splitting — wraps each word in a masked span so the
-      lines can rise out of a clip on scroll. <em> is kept intact.
------------------------------------------------------------------- */
 function splitHeadline(el) {
   const fragment = document.createDocumentFragment();
 
@@ -158,11 +134,6 @@ function splitHeadline(el) {
   el.replaceChildren(fragment);
 }
 
-/* Headlines carry translated copy, so switching language rewrites their
-   innerHTML and throws the word spans away. Split and animate them in
-   their own context that can be reverted and rebuilt. A rebuilt
-   ScrollTrigger fires straight away if its start is already scrolled
-   past, so headlines above the fold stay visible. */
 let headlineCtx;
 
 function buildHeadlines() {
@@ -190,11 +161,7 @@ function buildHeadlines() {
   });
 }
 
-/* ------------------------------------------------------------------
-   4. GSAP scroll motion — everything below the hero
------------------------------------------------------------------- */
 const ctx = gsap.context(() => {
-  // a. Text fade-up (labels, paragraphs, rows, cards, contact)
   gsap.utils.toArray('.reveal-text').forEach((el) => {
     gsap.fromTo(
       el,
@@ -214,10 +181,6 @@ const ctx = gsap.context(() => {
     );
   });
 
-  // b. Headlines — see buildHeadlines() above; they live in their own
-  //    context so a language switch can rebuild them.
-
-  // c. Images — unfurl from the bottom like cloth coming off a roll
   gsap.utils.toArray('.reveal-img').forEach((figure) => {
     const img = figure.querySelector('img');
     gsap.fromTo(
@@ -242,7 +205,6 @@ const ctx = gsap.context(() => {
     );
   });
 
-  // d. Image parallax — scrubbed to Lenis scroll
   gsap.utils.toArray('.parallax-img').forEach((img) => {
     gsap.fromTo(
       img,
@@ -260,7 +222,6 @@ const ctx = gsap.context(() => {
     );
   });
 
-  // e. Counters
   gsap.utils.toArray('[data-count]').forEach((el) => {
     const target = Number(el.dataset.count);
     const counter = { value: 0 };
@@ -275,7 +236,6 @@ const ctx = gsap.context(() => {
     });
   });
 
-  // f. Nav colour follows the section under it
   gsap.utils.toArray('.section--linen').forEach((section) => {
     ScrollTrigger.create({
       trigger: section,
@@ -295,13 +255,6 @@ if (import.meta.hot) {
 
 window.addEventListener('load', () => ScrollTrigger.refresh());
 
-/* ------------------------------------------------------------------
-   4b. Catalogue, request list, language
-
-   Order matters: the dictionary has to be on the page before the
-   headlines are split, or the word masks would be built around the
-   English copy and then thrown away on the first render.
------------------------------------------------------------------- */
 initI18n();
 buildHeadlines();
 initCart();
@@ -312,17 +265,12 @@ onLangChange(() => {
   ScrollTrigger.refresh();
 });
 
-// Loading a page of products makes the document taller; every scrubbed
-// parallax and sticky frame below has to remeasure.
 let refreshTimer;
 document.addEventListener('catalog:layout', () => {
   clearTimeout(refreshTimer);
   refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 160);
 });
 
-/* ------------------------------------------------------------------
-   5. Geometry — curved tile (a slice of a cylinder wall)
------------------------------------------------------------------- */
 function createCurvedTileGeometry(radius, arcAngle, tileHeight, segments) {
   const positions = [];
   const uvs = [];
@@ -331,13 +279,13 @@ function createCurvedTileGeometry(radius, arcAngle, tileHeight, segments) {
 
   for (let i = 0; i <= segments; i++) {
     const t = i / segments;
-    const theta = (t - 0.5) * arcAngle; // centred on the tile's own axis
+    const theta = (t - 0.5) * arcAngle;
     const x = Math.sin(theta) * radius;
     const z = Math.cos(theta) * radius;
 
-    positions.push(x, halfHeight, z); // top
+    positions.push(x, halfHeight, z);
     uvs.push(t, 1);
-    positions.push(x, -halfHeight, z); // bottom
+    positions.push(x, -halfHeight, z);
     uvs.push(t, 0);
   }
 
@@ -358,9 +306,6 @@ function createCurvedTileGeometry(radius, arcAngle, tileHeight, segments) {
   return geometry;
 }
 
-/* ------------------------------------------------------------------
-   6. Textures
------------------------------------------------------------------- */
 function createFallbackTexture() {
   const data = new Uint8Array([226, 221, 212, 255]);
   const texture = new THREE.DataTexture(data, 1, 1, THREE.RGBAFormat);
@@ -395,14 +340,9 @@ function loadTextures(renderer) {
   );
 }
 
-/* ------------------------------------------------------------------
-   7. WebGL setup — deferred so the headline paints first (LCP)
------------------------------------------------------------------- */
 function initWebGL() {
   const scene = new THREE.Scene();
 
-  // Distant tiles wash out into the hero's paper, read straight off the
-  // stylesheet so the two can never drift apart.
   const fogColor = new THREE.Color(
     getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() || '#f7f5f1'
   );

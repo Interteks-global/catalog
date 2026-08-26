@@ -1,15 +1,3 @@
-/* ==================================================================
-   build-catalog — one-off extractor
-   Reads the product JSON embedded in the source catalogue export and
-   writes public/data/products.json for the site to fetch at runtime.
-
-   Deliberately dropped: price (not present in the source anyway) and
-   stock. Stock is used ONLY to sort the output array — high stock
-   first — and is then discarded, so no stock figure ever reaches the
-   client.
-
-   Run:  node tools/build-catalog.mjs "C:/path/to/catalog_.html"
-================================================================== */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,7 +12,6 @@ const MAX_GALLERY = 6;
 const BRANDS = ['Grimelange', 'Urban Beat', 'Ethiquet'];
 const GENDERS = ['Women', 'Men', 'Unisex'];
 
-/* ---------- 1. pull the embedded JSON island ---------- */
 const html = readFileSync(SOURCE, 'utf8');
 const open = html.indexOf('<script id="catalog-raw-data" type="application/json">');
 if (open === -1) throw new Error('catalog-raw-data script tag not found');
@@ -32,13 +19,8 @@ const start = html.indexOf('>', open) + 1;
 const end = html.indexOf('</script>', start);
 const raw = JSON.parse(html.slice(start, end));
 
-/* ---------- 2. helpers ---------- */
 const shortenUrl = (u) => (u && u.startsWith(CDN) ? u.slice(CDN.length) : u);
 
-/* Model names are Latin style codes typed on a Turkish keyboard, so
-   PHONEİX and REHINGA both mean the same letter. Fold the dotted/
-   dotless pair to plain ASCII before casing, or Turkish casing rules
-   would turn REHINGA into "Rehınga". */
 const foldTurkishI = (s) => s.replace(/İ/g, 'I').replace(/ı/g, 'i');
 
 const titleCase = (s) =>
@@ -46,9 +28,6 @@ const titleCase = (s) =>
     .toLowerCase()
     .replace(/(^|[\s\-/])(\p{L})/gu, (_, p, c) => p + c.toUpperCase());
 
-/* title_en is always "BRAND <MODEL> <Gender>'s <Category>". The middle
-   token is the model name — except on older Grimelange rows where it is
-   the barcode, in which case the Turkish title opens with the real name. */
 function modelName(p) {
   const brandWords = p.brand.split(' ').length;
   const token = p.title_en.split(/\s+/)[brandWords] || '';
@@ -57,7 +36,6 @@ function modelName(p) {
   return first ? titleCase(first) : p.model_id;
 }
 
-/* ---------- 3. shared string tables (descriptions repeat ~40x) ---------- */
 const descriptions = [];
 const descIndex = new Map();
 const descId = (text) => {
@@ -79,7 +57,6 @@ const catId = (en, tr) => {
   return catIndex.get(key);
 };
 
-/* ---------- 4. sort by stock, then forget stock ---------- */
 const sorted = [...raw].sort(
   (a, b) => (b.total_stock || 0) - (a.total_stock || 0) || a.model_id.localeCompare(b.model_id)
 );
@@ -120,7 +97,6 @@ const products = sorted.map((p) => {
   };
 });
 
-/* ---------- 5. guard: nothing price- or stock-shaped may escape ---------- */
 const serialised = JSON.stringify({
   cdn: CDN,
   brands: BRANDS,
