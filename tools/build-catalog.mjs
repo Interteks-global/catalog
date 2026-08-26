@@ -161,7 +161,6 @@ const products = sorted.map((p) => {
     c: catId(p.category_en, p.category_tr),
     g: Math.max(0, GENDERS.indexOf(p.gender)),
     m: p.moq || 0,
-    w: p.weight_kg || 0,
     d: descId(p.description_en || ''),
     tr: p.title_tr || '',
     p: gallery,
@@ -178,7 +177,7 @@ const serialised = JSON.stringify({
   descriptions,
   products,
 });
-for (const banned of ['price', 'fiyat', 'stock', 'stok', 'total_stock', 'variants']) {
+for (const banned of ['price', 'fiyat', 'stock', 'stok', 'total_stock', 'variants', 'weight_kg', 'weight', 'gramaj']) {
   if (serialised.toLowerCase().includes(banned)) {
     throw new Error(`refusing to write: output contains "${banned}"`);
   }

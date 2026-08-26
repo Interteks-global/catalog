@@ -209,7 +209,6 @@ function entryFor(product, { colourIndex = -1, size = '' } = {}) {
       ['Kadın', 'Erkek', 'Unisex'][product.g],
     ],
     moq: product.m,
-    weight: product.w,
     colour: [colour[0], colour[1]],
     size,
     image: imageUrl(product.p[imageIndex] || product.p[0], GRID_IMAGE),
@@ -249,7 +248,6 @@ function openModal(product) {
   dom.modalCode.textContent = `${t('cat.code')}: ${product.i}`;
   dom.modalDesc.textContent = isTr() ? product.tr : db.descriptions[product.d];
   dom.modalMoq.textContent = product.m ? t('cat.moqUnit', { n: product.m }) : '—';
-  dom.modalWeight.textContent = product.w ? `${product.w} kg` : '—';
 
   dom.modalThumbs.replaceChildren(
     ...product.p.map((path, i) => {
@@ -555,7 +553,6 @@ export function initCatalog() {
     modalCode: document.querySelector('[data-modal-code]'),
     modalDesc: document.querySelector('[data-modal-desc]'),
     modalMoq: document.querySelector('[data-modal-moq]'),
-    modalWeight: document.querySelector('[data-modal-weight]'),
     modalColour: document.querySelector('[data-modal-colour]'),
     modalSize: document.querySelector('[data-modal-size]'),
     modalSwatches: document.querySelector('[data-modal-swatches]'),

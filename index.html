@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Interteks Global — Wholesale textile catalogue</title>
+    <title>Interteks Global — Integrated textile production &amp; brands</title>
     <meta
       name="description"
-      content="Interteks Global is a fully integrated textile house in Adıyaman, Türkiye. Three labels — Grimelange, Urban Beat and Ethiquet — from GOTS-certified organic cotton. Browse the wholesale catalogue and send us a request list."
+      content="Interteks Global is a fully integrated textile group founded in Adıyaman in 1998: a 90,000 m² mill, four fashion labels — Grimelange, Urban Beat, Ethiquet and Naellé — and a design studio in Barcelona. Browse the wholesale catalogue and send us a request list."
     />
     <meta name="theme-color" content="#f7f5f1" />
     <meta name="color-scheme" content="light" />
@@ -40,6 +40,7 @@
         <a href="#manifesto" data-i18n="nav.manifesto">House</a>
         <a href="#practice" data-i18n="nav.practice">Practice</a>
         <a href="#field" data-i18n="nav.brands">Brands</a>
+        <a href="#stores" data-i18n="nav.stores">Stores</a>
         <a href="#catalogue" data-i18n="nav.catalogue">Catalogue</a>
         <a href="#approach" data-i18n="nav.approach">Approach</a>
         <a href="#conversation" data-i18n="nav.contact">Contact</a>
@@ -87,6 +88,30 @@
 
     <main>
       <section class="hero" id="hero" aria-label="Introduction">
+        <video
+          class="hero__video"
+          data-hero-video
+          poster="/images/hero-poster.jpg"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+        >
+          <source src="/media/factory.mp4" type="video/mp4" />
+        </video>
+
+        <button
+          type="button"
+          class="hero__videotoggle"
+          data-video-toggle
+          aria-pressed="false"
+          data-i18n-attr="aria-label:hero.pauseVideo"
+          aria-label="Pause the background video"
+        >
+          <span class="hero__videotoggle-icon" aria-hidden="true"></span>
+        </button>
+
         <div class="hero__topbar">
           <span data-i18n="hero.vol">Vol. 01 — Interteks Global</span>
           <span data-i18n="hero.coords">37.7648° N, 38.2786° E</span>
@@ -110,7 +135,7 @@
             <span class="hero__cue-line"></span>
             <span data-i18n="hero.scroll">Scroll</span>
           </div>
-          <p class="hero__signoff" data-i18n="hero.signoff">Adıyaman · est. 1993</p>
+          <p class="hero__signoff" data-i18n="hero.signoff">Adıyaman · est. 1998</p>
         </div>
       </section>
 
@@ -138,20 +163,20 @@
 
               <ul class="stats" role="list">
                 <li class="stat reveal-text">
-                  <span class="stat__num" data-count="1993">0</span>
+                  <span class="stat__num" data-count="1998">0</span>
                   <span class="stat__label" data-i18n="manifesto.stat1">Founded</span>
                 </li>
                 <li class="stat reveal-text">
-                  <span class="stat__num" data-count="2020">0</span>
-                  <span class="stat__label" data-i18n="manifesto.stat2">Own labels</span>
+                  <span class="stat__num" data-count="27">0</span>
+                  <span class="stat__label" data-i18n="manifesto.stat2">Years of production</span>
                 </li>
                 <li class="stat reveal-text">
-                  <span class="stat__num"><span data-count="100">0</span>%</span>
-                  <span class="stat__label" data-i18n="manifesto.stat3">GOTS organic cotton</span>
+                  <span class="stat__num"><span data-count="629">0</span></span>
+                  <span class="stat__label" data-i18n="manifesto.stat3">People employed</span>
                 </li>
                 <li class="stat reveal-text">
-                  <span class="stat__num"><span data-count="1">0</span></span>
-                  <span class="stat__label" data-i18n="manifesto.stat4">Integrated line</span>
+                  <span class="stat__num"><span data-count="4">0</span></span>
+                  <span class="stat__label" data-i18n="manifesto.stat4">Fashion labels</span>
                 </li>
               </ul>
             </div>
@@ -168,10 +193,10 @@
         <!-- Marquee -->
         <div class="marquee" aria-hidden="true">
           <div class="marquee__track">
-            <span>Grimelange</span><span>·</span><span>Urban Beat</span><span>·</span><span>Ethiquet</span><span>·</span>
-            <span>Grimelange</span><span>·</span><span>Urban Beat</span><span>·</span><span>Ethiquet</span><span>·</span>
-            <span>Grimelange</span><span>·</span><span>Urban Beat</span><span>·</span><span>Ethiquet</span><span>·</span>
-            <span>Grimelange</span><span>·</span><span>Urban Beat</span><span>·</span><span>Ethiquet</span><span>·</span>
+            <span>Grimelange</span><span>·</span><span>Urban Beat</span><span>·</span><span>Ethiquet</span><span>·</span><span>Naellé</span><span>·</span>
+            <span>Grimelange</span><span>·</span><span>Urban Beat</span><span>·</span><span>Ethiquet</span><span>·</span><span>Naellé</span><span>·</span>
+            <span>Grimelange</span><span>·</span><span>Urban Beat</span><span>·</span><span>Ethiquet</span><span>·</span><span>Naellé</span><span>·</span>
+            <span>Grimelange</span><span>·</span><span>Urban Beat</span><span>·</span><span>Ethiquet</span><span>·</span><span>Naellé</span><span>·</span>
           </div>
         </div>
 
@@ -222,7 +247,7 @@
               <figure class="media media--practice reveal-img">
                 <img class="parallax-img" src="/images/practice.jpg" alt="" loading="lazy" />
                 <figcaption class="media__caption" data-i18n="practice.caption">
-                  Woven, printed, finished in-house
+                  The Adıyaman mill
                 </figcaption>
               </figure>
             </div>
@@ -273,7 +298,23 @@
                   <span class="card__tag" data-i18n="field.c3.tag">Linen · 180 gsm</span>
                 </div>
               </li>
+              <li class="card card--offset">
+                <figure class="media media--card reveal-img">
+                  <img class="parallax-img" src="/images/brand-naelle.jpg" alt="" loading="lazy" />
+                </figure>
+                <div class="card__meta reveal-text">
+                  <span class="card__num">04</span>
+                  <h3 class="card__title" data-i18n="field.c4.title">Naellé</h3>
+                  <p class="card__desc" data-i18n="field.c4.desc">A timeless, elegant signature set in Marcellus.</p>
+                  <span class="card__tag" data-i18n="field.c4.tag">In development</span>
+                </div>
+              </li>
             </ul>
+
+            <p class="field__note reveal-text" data-i18n="field.note">
+              Grimelange, Urban Beat and Ethiquet are in the catalogue below. Naellé joins once its
+              collection is set.
+            </p>
 
             <p class="cards__cta reveal-text">
               <a class="link-arrow" href="#catalogue">
@@ -281,6 +322,52 @@
                 <span class="link-arrow__mark" aria-hidden="true">↓</span>
               </a>
             </p>
+          </div>
+        </section>
+
+        <!-- Stores -->
+        <section class="section section--paper section--stores" id="stores">
+          <div class="section__inner">
+            <div class="section__head">
+              <p class="label reveal-text" data-i18n="stores.label">Retail</p>
+              <h2 class="headline headline--split" data-i18n="stores.headline">
+                Where the cloth meets the <em>street.</em>
+              </h2>
+              <p class="prose reveal-text" data-i18n="stores.intro">
+                Grimelange's experience store at Galataport, and the shop-in-shops that carry the
+                group's labels. Production is only half the chain — the other half is a doorway.
+              </p>
+            </div>
+          </div>
+
+          <div class="gallery" data-gallery>
+            <button
+              type="button"
+              class="gallery__nav gallery__nav--prev"
+              data-gallery-prev
+              data-i18n-attr="aria-label:stores.prev"
+              aria-label="Previous"
+            >
+              ‹
+            </button>
+
+            <ul class="gallery__track" data-gallery-track role="list">
+              <li class="gallery__item"><img src="/images/store-1.jpg" alt="" loading="lazy" width="900" height="1350" /></li>
+              <li class="gallery__item"><img src="/images/store-2.jpg" alt="" loading="lazy" width="900" height="1350" /></li>
+              <li class="gallery__item"><img src="/images/store-3.jpg" alt="" loading="lazy" width="900" height="1350" /></li>
+              <li class="gallery__item"><img src="/images/store-4.jpg" alt="" loading="lazy" width="900" height="1350" /></li>
+              <li class="gallery__item"><img src="/images/store-5.jpg" alt="" loading="lazy" width="900" height="1350" /></li>
+            </ul>
+
+            <button
+              type="button"
+              class="gallery__nav gallery__nav--next"
+              data-gallery-next
+              data-i18n-attr="aria-label:stores.next"
+              aria-label="Next"
+            >
+              ›
+            </button>
           </div>
         </section>
 
@@ -416,11 +503,9 @@
                 <p class="prose" data-i18n="contact.millText">Interteks Global<br />Adıyaman, Türkiye</p>
               </div>
               <div class="contact__col reveal-text">
-                <p class="label" data-i18n="contact.follow">Labels</p>
-                <p class="prose">
-                  Grimelange<br />
-                  Urban Beat<br />
-                  Ethiquet
+                <p class="label" data-i18n="contact.follow">Production facility</p>
+                <p class="prose" data-i18n="contact.followText">
+                  Petrol Mah., Organize Sanayi Bölgesi<br />02200 Adıyaman
                 </p>
               </div>
               <div class="contact__col reveal-text">
@@ -495,10 +580,6 @@
             <div>
               <dt data-i18n="cat.moq">Min. order</dt>
               <dd data-modal-moq></dd>
-            </div>
-            <div>
-              <dt data-i18n="cat.weight">Unit weight</dt>
-              <dd data-modal-weight></dd>
             </div>
           </dl>
 

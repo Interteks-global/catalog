@@ -54,7 +54,6 @@ export function addItem(entry, qty = 1) {
       cat: entry.cat,
       gender: entry.gender,
       moq: entry.moq || 0,
-      weight: entry.weight || 0,
       colour: entry.colour || ['', ''],
       size: entry.size || '',
       image: entry.image || '',
@@ -96,7 +95,6 @@ function tableHeaders() {
     t('col.size'),
     t('col.qty'),
     t('col.moq'),
-    t('col.weight'),
     t('col.image'),
   ];
 }
@@ -113,7 +111,6 @@ function tableRows() {
     it.size || '—',
     it.qty,
     it.moq || '',
-    it.weight || '',
     it.image || '',
   ]);
 }
@@ -141,7 +138,7 @@ function exportXlsx() {
     sheetName: t('cart.title'),
     headers: tableHeaders(),
     rows: tableRows(),
-    widths: [5, 14, 26, 16, 24, 10, 18, 12, 9, 11, 15, 46],
+    widths: [5, 14, 26, 16, 24, 10, 18, 12, 9, 11, 46],
   });
   download(blob, `interteks-global-request-${stamp()}.xlsx`);
   return true;

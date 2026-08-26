@@ -5,12 +5,12 @@ const STORAGE_KEY = 'itg-lang';
 const DICT = {
   en: {
     'nav.brandAlt': 'Interteks Global',
-    'nav.house': 'Wholesale & export',
-    'nav.manifesto': 'House',
-    'nav.practice': 'Practice',
+    'nav.house': 'Production & retail group',
+    'nav.manifesto': 'Group',
+    'nav.practice': 'Production',
     'nav.brands': 'Brands',
     'nav.catalogue': 'Catalogue',
-    'nav.approach': 'Approach',
+    'nav.approach': 'Principles',
     'nav.contact': 'Contact',
     'nav.langLabel': 'Language',
     'nav.cart': 'Request list',
@@ -18,67 +18,56 @@ const DICT = {
     'nav.menu': 'Menu',
 
     'hero.vol': 'Vol. 01 — Interteks Global',
-    'hero.coords': '37.7648° N, 38.2786° E',
-    'hero.index': 'Three brands · 3,692 models',
+    'hero.coords': 'Adıyaman · İstanbul · Barcelona',
+    'hero.index': 'Four labels · 3,692 models',
     'hero.eyebrow': 'Cotton · Thread · Cloth',
     'hero.line1': 'From cotton',
     'hero.line2': 'to thread',
     'hero.line3': 'to cloth.',
-    'hero.caption':
-      'Ten pieces from the current season, wound on a single warp. Scroll to turn the loom.',
+    'hero.caption': 'Inside the Adıyaman mill: yarn, knit, dye, print and finish, all on one floor. Scroll to read the group.',
     'hero.scroll': 'Scroll',
-    'hero.signoff': 'Adıyaman · est. 1993',
+    'hero.signoff': 'Adıyaman · est. 1998',
 
-    'manifesto.label': 'House · Chapter I',
-    'manifesto.headline': 'Everyone has a story. We weave the cloth it is <em>told</em> in.',
-    'manifesto.p1':
-      'The mill began in 1993 on a factory floor in Adıyaman, producing ready-to-wear for European houses. In 2020 the same hands started signing their own work under three labels. Nothing else changed: the cotton still arrives raw and leaves as a finished garment without ever crossing the road.',
-    'manifesto.p2':
-      'A fully integrated line — cotton to thread, thread to cloth, cloth to print, embroidery and finishing — means every decision about weight, hand and drape is made in one building, by people who will see the piece again on a hanger.',
+    'manifesto.label': 'Group · Chapter I',
+    'manifesto.headline': 'One roof, from the <em>fibre</em> to the shop floor.',
+    'manifesto.p1': 'Interteks Global started in 1998 as a small family workshop in Adıyaman. Over the 27 years since, it has brought every stage of production under one roof — yarn to fabric, weaving and knitting through to printing, embroidery and washing. Today that is a 90,000 m² production base, more than 600 people, and an export network reaching France, Germany, Italy, the United Kingdom and the United States.',
+    'manifesto.p2': 'But the group is not only a manufacturer. Under Interteks Global sit four fashion labels — Grimelange among them, designed in-house — a stake in a shopping-centre investment, a head office in Istanbul and a design studio in Barcelona. The whole value chain of textile and retail, held in one place.',
     'manifesto.stat1': 'Founded',
-    'manifesto.stat2': 'Own labels',
-    'manifesto.stat3': 'GOTS organic cotton',
-    'manifesto.stat4': 'Integrated line',
+    'manifesto.stat2': 'Years of production',
+    'manifesto.stat3': 'People employed',
+    'manifesto.stat4': 'Fashion labels',
     'manifesto.caption': 'From the current season',
 
-    'practice.label': 'Practice · Chapter II',
+    'practice.label': 'Production · Chapter II',
     'practice.headline': 'Five disciplines under <em>one</em> roof.',
     'practice.r1.name': 'Spinning',
-    'practice.r1.desc':
-      'Ring-spun yarns from GOTS-certified organic cotton, twisted to counts we set ourselves.',
-    'practice.r1.meta': 'Cotton · Organic',
-    'practice.r2.name': 'Weaving &amp; knitting',
-    'practice.r2.desc':
-      'Jersey, interlock, fleece and woven cloth developed on the mill floor for our own collections.',
-    'practice.r2.meta': 'Jersey · Fleece · Woven',
+    'practice.r1.desc': 'Yarn production came in-house in 2007, so count and twist are set on our own floor rather than bought in.',
+    'practice.r1.meta': 'Since 2007',
+    'practice.r2.name': 'Knitting &amp; dyeing',
+    'practice.r2.desc': 'Knitting and dyeing were the first steps to be integrated, in 2004, and still set the hand of every fabric we develop.',
+    'practice.r2.meta': 'Since 2004',
     'practice.r3.name': 'Print &amp; embroidery',
-    'practice.r3.desc':
-      'In-house screen, digital and embroidery lines, so a graphic is sampled the same day it is drawn.',
-    'practice.r3.meta': 'Screen · Digital · Stitch',
-    'practice.r4.name': 'Finishing',
-    'practice.r4.desc':
-      'Enzyme, peach and special apre treatments — the last step that decides how a cloth feels on skin.',
+    'practice.r3.desc': 'Rotary printing was installed in 2011. With embroidery alongside it, a graphic can be sampled the same day it is drawn.',
+    'practice.r3.meta': 'Since 2011',
+    'practice.r4.name': 'Washing &amp; finishing',
+    'practice.r4.desc': 'The last step before cutting, and the one that decides how a cloth falls and how it feels against skin.',
     'practice.r4.meta': 'Apre · Wash',
     'practice.r5.name': 'Garment',
-    'practice.r5.desc':
-      'Cut, sewn, checked and packed under one roof, shipped with a support team behind it around the clock.',
-    'practice.r5.meta': 'Cut · Sew · Ship',
-    'practice.caption': 'Woven, printed, finished in-house',
+    'practice.r5.desc': 'Cut, sewn, checked and packed on the same site, at a capacity of more than one million pieces a month.',
+    'practice.r5.meta': '1M+ pieces / month',
+    'practice.caption': 'The Adıyaman mill',
 
     'field.label': 'Brands · Chapter III',
-    'field.headline': 'Three labels, one <em>thread.</em>',
+    'field.headline': 'Four labels, one <em>thread.</em>',
     'field.c1.title': 'Grimelange',
-    'field.c1.desc':
-      'Minimal essentials in timeless silhouettes. Women and men, every piece in organic cotton.',
-    'field.c1.tag': 'Essentials · Since 2020',
+    'field.c1.desc': 'Founded in 2020 on more than thirty years of production experience: a young, minimal reading of a complex craft. Affordable, sustainable and premium at once — less, but better.',
+    'field.c1.tag': 'Since 2020 · Galataport',
     'field.c2.title': 'Urban Beat',
-    'field.c2.desc':
-      'Activewear that opens space to movement. Run, yoga, train — bindings and gathered panels in place of logos.',
-    'field.c2.tag': 'Activewear · Run · Yoga',
+    'field.c2.desc': 'Drawn from the rhythm of the city. Urban Beat brings movement, energy and performance together in a modern design language, built for every moment of an active life.',
+    'field.c2.tag': 'Sportswear · Performance',
     'field.c3.title': 'Ethiquet',
-    'field.c3.desc':
-      'Where quiet is the luxury. Organic linen, hand-finished edges, and nothing that does not need to be there.',
-    'field.c3.tag': 'Linen · 180 gsm',
+    'field.c3.desc': 'The group’s quieter label, produced on the same integrated line and to the same standard as the rest of the portfolio.',
+    'field.c3.tag': 'Essentials',
     'field.browse': 'Browse the catalogue',
 
     'cat.label': 'Catalogue · Chapter IV',
@@ -109,7 +98,6 @@ const DICT = {
     'cat.added': 'Added',
     'cat.moq': 'Min. order',
     'cat.moqUnit': '{n} pcs',
-    'cat.weight': 'Unit weight',
     'cat.colours': 'Colours',
     'cat.code': 'Model code',
     'cat.viewDetail': 'View details',
@@ -126,29 +114,49 @@ const DICT = {
     'modal.anyColour': 'Any / to be confirmed',
     'modal.anySize': 'Full size run',
 
-    'approach.label': 'Approach · Chapter V',
-    'approach.headline': 'Four passes of the <em>shuttle.</em>',
-    'approach.s1.title': 'Cotton',
-    'approach.s1.text':
-      'GOTS-certified organic cotton, bought as fibre, not as fabric. The origin sets the ceiling for everything after.',
-    'approach.s2.title': 'Thread',
-    'approach.s2.text':
-      'Spun in the same building to a count and twist we write ourselves, then sampled until the hand is right.',
-    'approach.s3.title': 'Cloth',
-    'approach.s3.text':
-      'Knitted or woven, printed or embroidered, then finished. First metres are worn and washed before anything goes to the line.',
-    'approach.s4.title': 'Garment',
-    'approach.s4.text':
-      'Cut, sewn, checked. Affordable and sustainable are not a trade-off when the whole chain is yours to balance.',
-    'approach.caption': 'Finishing, chapter V',
+    'approach.label': 'Principles · Chapter V',
+    'approach.headline': 'Four <em>principles.</em>',
+    'approach.s1.title': 'Integrity',
+    'approach.s1.text': 'Every stage from yarn to brand is run under our own roof, which gives us speed, consistency and complete quality control.',
+    'approach.s2.title': 'Agility',
+    'approach.s2.text': 'A flexible production structure and a digitalised supply chain let us answer trends quickly and deliver orders in two to four weeks.',
+    'approach.s3.title': 'Responsibility',
+    'approach.s3.text': 'We measure and manage our impact through production certified to GOTS, Better Cotton Initiative, OCS, GRS and RCS.',
+    'approach.s4.title': 'Investing in people',
+    'approach.s4.text': 'A significant share of our more than 600 employees are women, and we hire largely from the region, contributing to local development.',
+    'approach.caption': 'Finishing, Adıyaman',
 
     'contact.label': 'Contact · Chapter VI',
     'contact.headline': 'Tell us your story. We will bring the <em>cloth.</em>',
-    'contact.mill': 'Mill &amp; studio',
-    'contact.millText': 'Interteks Global<br />Adıyaman, Türkiye',
-    'contact.follow': 'Labels',
-    'contact.service': 'Service',
-    'contact.serviceText': 'Support around the clock<br />Worldwide wholesale &amp; export',
+    'contact.mill': 'Head office &amp; showroom',
+    'contact.millText': 'Mithatpaşa Mah., Selanik Bulvarı No:159/A<br />Kemerburgaz, Eyüp, İstanbul',
+    'contact.follow': 'Production facility',
+    'contact.service': 'Design studio',
+    'contact.serviceText': 'Barcelona, Spain<br />Istanbul design office since 2013',
+
+    'nav.stores': 'Stores',
+
+    'hero.pauseVideo': 'Pause the background video',
+
+    'field.c4.title': 'Naellé',
+
+    'field.c4.desc': 'A timeless, elegant signature set in Marcellus. The product category and brand narrative are still being written, and will be completed to the same depth as Grimelange.',
+
+    'field.c4.tag': 'In development',
+
+    'field.note': 'Grimelange, Urban Beat and Ethiquet are in the catalogue below. Naellé joins once its collection is set.',
+
+    'stores.label': 'Retail',
+
+    'stores.headline': 'Where the cloth meets the <em>street.</em>',
+
+    'stores.intro': 'Grimelange’s experience store at Galataport and the group’s retail footprint. Production is only half the chain — the other half is a doorway. “Not Just Clothes. Mood Swings Included.”',
+
+    'stores.prev': 'Previous photograph',
+
+    'stores.next': 'Next photograph',
+
+    'contact.followText': 'Petrol Mah., Organize Sanayi Bölgesi<br />02200 Adıyaman',
 
     'footer.copy': '© 2026 Interteks Global',
     'footer.tagline': 'Cotton · Thread · Cloth',
@@ -199,7 +207,6 @@ const DICT = {
     'col.size': 'Size',
     'col.qty': 'Quantity',
     'col.moq': 'Min. order',
-    'col.weight': 'Unit weight (kg)',
     'col.image': 'Image',
     'export.title': 'Request list — Interteks Global',
     'export.date': 'Date',
@@ -207,12 +214,12 @@ const DICT = {
 
   tr: {
     'nav.brandAlt': 'Interteks Global',
-    'nav.house': 'Toptan & ihracat',
-    'nav.manifesto': 'Kuruluş',
+    'nav.house': 'Üretim & perakende grubu',
+    'nav.manifesto': 'Grup',
     'nav.practice': 'Üretim',
     'nav.brands': 'Markalar',
     'nav.catalogue': 'Katalog',
-    'nav.approach': 'Yaklaşım',
+    'nav.approach': 'İlkeler',
     'nav.contact': 'İletişim',
     'nav.langLabel': 'Dil',
     'nav.cart': 'Talep listesi',
@@ -220,68 +227,56 @@ const DICT = {
     'nav.menu': 'Menü',
 
     'hero.vol': 'Cilt 01 — Interteks Global',
-    'hero.coords': '37.7648° K, 38.2786° D',
-    'hero.index': 'Üç marka · 3.692 model',
+    'hero.coords': 'Adıyaman · İstanbul · Barselona',
+    'hero.index': 'Dört marka · 3.692 model',
     'hero.eyebrow': 'Pamuk · İplik · Kumaş',
     'hero.line1': 'Pamuktan',
     'hero.line2': 'ipliğe',
     'hero.line3': 'kumaşa.',
-    'hero.caption':
-      'Bu sezondan on parça, tek bir çözgüye sarıldı. Tezgâhı döndürmek için kaydırın.',
+    'hero.caption': 'Adıyaman fabrikasının içinden: iplik, örgü, boya, baskı ve terbiye — hepsi tek çatı altında. Grubu okumak için kaydırın.',
     'hero.scroll': 'Kaydır',
-    'hero.signoff': 'Adıyaman · 1993’ten beri',
+    'hero.signoff': 'Adıyaman · 1998’den beri',
 
-    'manifesto.label': 'Kuruluş · Bölüm I',
-    'manifesto.headline':
-      'Herkesin bir hikâyesi var. Biz o hikâyenin <em>anlatıldığı</em> kumaşı dokuyoruz.',
-    'manifesto.p1':
-      'Fabrika 1993’te Adıyaman’da, Avrupalı markalar için hazır giyim üreterek başladı. 2020’de aynı eller kendi işlerini üç marka altında imzalamaya başladı. Başka hiçbir şey değişmedi: pamuk hâlâ ham geliyor ve yolun karşısına hiç geçmeden bitmiş bir giysi olarak çıkıyor.',
-    'manifesto.p2':
-      'Tam entegre bir hat — pamuktan ipliğe, iplikten kumaşa, kumaştan baskıya, nakışa ve terbiyeye — gramaj, tuşe ve dökümle ilgili her kararın tek bir binada, o parçayı askıda yeniden görecek insanlar tarafından verilmesi demek.',
+    'manifesto.label': 'Grup · Bölüm I',
+    'manifesto.headline': 'Elyaftan mağaza rafına, <em>tek</em> çatı altında.',
+    'manifesto.p1': '1998’de Adıyaman’da küçük bir aile atölyesi olarak kurulduk. Aradan geçen 27 yılda; iplikten kumaşa, dokuma ve örgüden baskı, nakış ve yıkamaya kadar üretimin her aşamasını kendi çatımız altında topladık. Bugün 90.000 metrekarelik bir üretim üssü, 600’ü aşkın çalışan ve Fransa’dan Almanya’ya, İtalya’dan İngiltere’ye, ABD’ye kadar uzanan bir ihracat ağıyla Türkiye’nin en köklü entegre tekstil gruplarından biriyiz.',
+    'manifesto.p2': 'Ama biz yalnızca bir üretici değiliz. Interteks Global çatısı altında; kendi tasarımımız olan Grimelange’ın da aralarında bulunduğu dört moda markamız, iştirak olduğumuz bir alışveriş merkezi yatırımımız, İstanbul’da genel merkezimiz ve Barselona’da tasarım stüdyomuzla tekstilin ve perakendenin tüm değer zincirinde yer alıyoruz.',
     'manifesto.stat1': 'Kuruluş',
-    'manifesto.stat2': 'Kendi markaları',
-    'manifesto.stat3': 'GOTS organik pamuk',
-    'manifesto.stat4': 'Entegre hat',
+    'manifesto.stat2': 'Yıllık üretim tecrübesi',
+    'manifesto.stat3': 'Toplam çalışan',
+    'manifesto.stat4': 'Moda markası',
     'manifesto.caption': 'Bu sezondan',
 
     'practice.label': 'Üretim · Bölüm II',
     'practice.headline': '<em>Tek</em> çatı altında beş disiplin.',
     'practice.r1.name': 'İplik eğirme',
-    'practice.r1.desc':
-      'GOTS sertifikalı organik pamuktan ring iplik; numarası ve bükümü bizim belirlediğimiz değerlerde.',
-    'practice.r1.meta': 'Pamuk · Organik',
-    'practice.r2.name': 'Dokuma &amp; örme',
-    'practice.r2.desc':
-      'Kendi koleksiyonlarımız için fabrika zemininde geliştirilen süprem, interlok, polar ve dokuma kumaşlar.',
-    'practice.r2.meta': 'Süprem · Polar · Dokuma',
+    'practice.r1.desc': 'İplik üretimi 2007’de devreye girdi; numara ve büküm satın alınmak yerine kendi tesisimizde belirleniyor.',
+    'practice.r1.meta': '2007’den beri',
+    'practice.r2.name': 'Örgü &amp; boyama',
+    'practice.r2.desc': 'Örgü ve boyama, 2004’te entegre edilen ilk adımlardı; geliştirdiğimiz her kumaşın tuşesini hâlâ burası belirliyor.',
+    'practice.r2.meta': '2004’ten beri',
     'practice.r3.name': 'Baskı &amp; nakış',
-    'practice.r3.desc':
-      'Bünyemizdeki serigrafi, dijital baskı ve nakış hatları sayesinde bir grafik çizildiği gün numunelenir.',
-    'practice.r3.meta': 'Serigrafi · Dijital · Nakış',
-    'practice.r4.name': 'Terbiye',
-    'practice.r4.desc':
-      'Enzim, şeftali ve özel apre işlemleri — kumaşın tende nasıl duracağına karar veren son adım.',
+    'practice.r3.desc': 'Rotatif baskı teknolojisi 2011’de kuruldu. Yanındaki nakış hattıyla birlikte bir grafik, çizildiği gün numunelenebiliyor.',
+    'practice.r3.meta': '2011’den beri',
+    'practice.r4.name': 'Yıkama &amp; terbiye',
+    'practice.r4.desc': 'Kesimden önceki son adım; kumaşın nasıl döküleceğine ve tende nasıl duracağına karar veren aşama.',
     'practice.r4.meta': 'Apre · Yıkama',
     'practice.r5.name': 'Konfeksiyon',
-    'practice.r5.desc':
-      'Tek çatı altında kesilir, dikilir, kontrol edilir ve paketlenir; arkasında günün her saati çalışan bir destek ekibiyle sevk edilir.',
-    'practice.r5.meta': 'Kesim · Dikim · Sevk',
-    'practice.caption': 'Kendi bünyemizde dokunur, basılır, terbiye edilir',
+    'practice.r5.desc': 'Aynı tesiste kesilir, dikilir, kontrol edilir ve paketlenir; aylık bir milyon parçayı aşan kapasiteyle.',
+    'practice.r5.meta': 'Aylık 1M+ parça',
+    'practice.caption': 'Adıyaman fabrikası',
 
     'field.label': 'Markalar · Bölüm III',
-    'field.headline': 'Üç marka, tek <em>iplik.</em>',
+    'field.headline': 'Dört marka, tek <em>iplik.</em>',
     'field.c1.title': 'Grimelange',
-    'field.c1.desc':
-      'Zamansız siluetlerde sade temel parçalar. Kadın ve erkek, her parça organik pamuktan.',
-    'field.c1.tag': 'Temel parçalar · 2020’den beri',
+    'field.c1.desc': '2020’de, 30 yılı aşkın üretim tecrübemizin üzerine kurulan Grimelange, karmaşık üretim dünyasının genç ve dinamik yorumu. Minimal tasarım felsefesiyle satın alınabilir, sürdürülebilir ve premium giysiler üretiyor; “az çoktur” ilkesine inanıyor.',
+    'field.c1.tag': '2020’den beri · Galataport',
     'field.c2.title': 'Urban Beat',
-    'field.c2.desc':
-      'Harekete alan açan spor giyim. Koşu, yoga, antrenman — logo yerine biyeler ve büzgülü panolar.',
-    'field.c2.tag': 'Spor giyim · Koşu · Yoga',
+    'field.c2.desc': 'Şehrin ritminden ilham alan Urban Beat, hareketi, enerjiyi ve performansı modern bir tasarım diliyle buluşturuyor; aktif yaşamın her anı için tasarlanıyor.',
+    'field.c2.tag': 'Spor giyim · Performans',
     'field.c3.title': 'Ethiquet',
-    'field.c3.desc':
-      'Sessizliğin lüks olduğu yer. Organik keten, elde bitirilmiş kenarlar ve orada olması gerekmeyen hiçbir şey.',
-    'field.c3.tag': 'Keten · 180 gsm',
+    'field.c3.desc': 'Grubun daha sakin markası; portföyün geri kalanıyla aynı entegre hatta ve aynı standartta üretiliyor.',
+    'field.c3.tag': 'Temel parçalar',
     'field.browse': 'Kataloğa göz atın',
 
     'cat.label': 'Katalog · Bölüm IV',
@@ -312,7 +307,6 @@ const DICT = {
     'cat.added': 'Eklendi',
     'cat.moq': 'Min. sipariş',
     'cat.moqUnit': '{n} adet',
-    'cat.weight': 'Birim ağırlık',
     'cat.colours': 'Renkler',
     'cat.code': 'Model kodu',
     'cat.viewDetail': 'Detayları gör',
@@ -329,29 +323,49 @@ const DICT = {
     'modal.anyColour': 'Farketmez / sonra belirlenecek',
     'modal.anySize': 'Tam beden serisi',
 
-    'approach.label': 'Yaklaşım · Bölüm V',
-    'approach.headline': 'Mekiğin <em>dört</em> geçişi.',
-    'approach.s1.title': 'Pamuk',
-    'approach.s1.text':
-      'GOTS sertifikalı organik pamuk; kumaş olarak değil, elyaf olarak alınır. Kaynak, sonrasındaki her şeyin tavanını belirler.',
-    'approach.s2.title': 'İplik',
-    'approach.s2.text':
-      'Aynı binada, numarasını ve bükümünü kendimiz yazdığımız değerlerde eğrilir; tuşe doğru olana kadar numunelenir.',
-    'approach.s3.title': 'Kumaş',
-    'approach.s3.text':
-      'Örülür ya da dokunur, basılır ya da nakışlanır, sonra terbiye edilir. İlk metreler hatta girmeden önce giyilir ve yıkanır.',
-    'approach.s4.title': 'Giysi',
-    'approach.s4.text':
-      'Kesilir, dikilir, kontrol edilir. Zincirin tamamı sizin elinizdeyken erişilebilirlik ile sürdürülebilirlik bir ödünleşme değildir.',
-    'approach.caption': 'Terbiye, bölüm V',
+    'approach.label': 'İlkeler · Bölüm V',
+    'approach.headline': 'Dört <em>ilke.</em>',
+    'approach.s1.title': 'Bütünlük',
+    'approach.s1.text': 'İplikten markaya kadar her aşamayı kendi çatımız altında yönetiyoruz; bu da bize hız, tutarlılık ve tam kalite kontrolü sağlıyor.',
+    'approach.s2.title': 'Çeviklik',
+    'approach.s2.text': 'Esnek üretim yapımız ve dijitalleşen tedarik zincirimizle trendlere hızlı yanıt veriyor, siparişleri 2–4 hafta içinde teslim ediyoruz.',
+    'approach.s3.title': 'Sorumluluk',
+    'approach.s3.text': 'GOTS, Better Cotton Initiative, OCS, GRS ve RCS sertifikalarıyla belgelenen bir üretim anlayışıyla etkimizi ölçüp yönetiyoruz.',
+    'approach.s4.title': 'İnsana yatırım',
+    'approach.s4.text': '600’ü aşkın çalışanımızın önemli bölümü kadın; istihdamımızı büyük ölçüde yerelden sağlayarak bölgesel kalkınmaya katkı sunuyoruz.',
+    'approach.caption': 'Terbiye, Adıyaman',
 
     'contact.label': 'İletişim · Bölüm VI',
-    'contact.headline': 'Bize hikâyenizi anlatın. Kumaşı biz getirelim.',
-    'contact.mill': 'Fabrika &amp; atölye',
-    'contact.millText': 'Interteks Global<br />Adıyaman, Türkiye',
-    'contact.follow': 'Markalar',
-    'contact.service': 'Hizmet',
-    'contact.serviceText': 'Günün her saati destek<br />Dünya geneline toptan &amp; ihracat',
+    'contact.headline': 'Bize hikâyenizi anlatın. <em>Kumaşı</em> biz getirelim.',
+    'contact.mill': 'Genel merkez &amp; showroom',
+    'contact.millText': 'Mithatpaşa Mah., Selanik Bulvarı No:159/A<br />Kemerburgaz, Eyüp, İstanbul',
+    'contact.follow': 'Üretim tesisi',
+    'contact.service': 'Tasarım ofisi',
+    'contact.serviceText': 'Barselona, İspanya<br />2013’ten beri İstanbul tasarım ofisi',
+
+    'nav.stores': 'Mağazalar',
+
+    'hero.pauseVideo': 'Arka plan videosunu duraklat',
+
+    'field.c4.title': 'Naellé',
+
+    'field.c4.desc': 'Marcellus tipografisiyle kurulmuş, zamansız ve zarif bir imza. Ürün kategorisi ve marka anlatısı henüz yazılıyor; Grimelange ile aynı derinlikte tamamlanacak.',
+
+    'field.c4.tag': 'Geliştirme aşamasında',
+
+    'field.note': 'Grimelange, Urban Beat ve Ethiquet aşağıdaki katalogda yer alıyor. Naellé, koleksiyonu belirlendiğinde eklenecek.',
+
+    'stores.label': 'Perakende',
+
+    'stores.headline': 'Kumaşın <em>sokakla</em> buluştuğu yer.',
+
+    'stores.intro': 'Grimelange’ın Galataport’taki deneyim mağazası ve grubun perakende ayak izi. Üretim zincirin yalnızca yarısı — diğer yarısı bir kapı. “Not Just Clothes. Mood Swings Included.”',
+
+    'stores.prev': 'Önceki fotoğraf',
+
+    'stores.next': 'Sonraki fotoğraf',
+
+    'contact.followText': 'Petrol Mah., Organize Sanayi Bölgesi<br />02200 Adıyaman',
 
     'footer.copy': '© 2026 Interteks Global',
     'footer.tagline': 'Pamuk · İplik · Kumaş',
@@ -402,7 +416,6 @@ const DICT = {
     'col.size': 'Beden',
     'col.qty': 'Adet',
     'col.moq': 'Min. sipariş',
-    'col.weight': 'Birim ağırlık (kg)',
     'col.image': 'Görsel',
     'export.title': 'Talep listesi — Interteks Global',
     'export.date': 'Tarih',

@@ -1,52 +1,12 @@
 import './styles.css';
-import * as THREE from 'three';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { vertexShader, fragmentShader } from './shaders.js';
 import { initI18n, onLangChange } from './i18n.js';
 import { initCart, closeCart } from './cart.js';
 import { initCatalog } from './catalog.js';
 import { registerScrollLock } from './scroll-lock.js';
-
-const CONFIG = {
-  totalImages: 10,
-  tilesPerRevolution: 15,
-  revolutions: 5,
-  startRadius: 5,
-  endRadius: 3.5,
-  tileHeightRatio: 1.1,
-  tileSegments: 24,
-  spiralGap: 0.35,
-  tileOverlap: 0.005,
-  cameraZ: 12,
-  cameraSmoothing: 0.075,
-  baseRotationSpeed: 0.001,
-  scrollRotationMultiplier: 0.0035,
-  rotationDecay: 0.9,
-  scrollMultiplier: 1.25,
-  cameraYMultiplier: 0.2,
-  parallaxStrength: 0.1,
-  spiralOffsetY: -2.0,
-};
-
-const hero = document.querySelector('.hero');
-
-const state = {
-  isMobile: window.innerWidth < 768,
-  width: hero.clientWidth,
-  height: hero.clientHeight,
-  scrollProgress: 0,
-  spinVelocity: 0,
-  targetCameraY: 0,
-  currentCameraY: 0,
-  mouseX: 0,
-  mouseY: 0,
-  targetTiltX: 0,
-  targetTiltZ: 0,
-  currentTiltX: 0,
-  currentTiltZ: 0,
-};
+import { initHeroVideo, initGallery } from './hero-video.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -55,12 +15,6 @@ const lenis = new Lenis({
   smoothWheel: true,
   smoothTouch: false,
   easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-});
-
-lenis.on('scroll', ({ scroll, limit, velocity }) => {
-  state.scrollProgress = Math.min(scroll / Math.max(limit, 1), 1);
-  state.spinVelocity +=
-    velocity * CONFIG.scrollRotationMultiplier * CONFIG.scrollMultiplier;
 });
 
 lenis.on('scroll', ScrollTrigger.update);
@@ -259,6 +213,8 @@ initI18n();
 buildHeadlines();
 initCart();
 initCatalog();
+initHeroVideo();
+initGallery();
 
 onLangChange(() => {
   buildHeadlines();
@@ -270,193 +226,3 @@ document.addEventListener('catalog:layout', () => {
   clearTimeout(refreshTimer);
   refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 160);
 });
-
-function createCurvedTileGeometry(radius, arcAngle, tileHeight, segments) {
-  const positions = [];
-  const uvs = [];
-  const indices = [];
-  const halfHeight = tileHeight / 2;
-
-  for (let i = 0; i <= segments; i++) {
-    const t = i / segments;
-    const theta = (t - 0.5) * arcAngle;
-    const x = Math.sin(theta) * radius;
-    const z = Math.cos(theta) * radius;
-
-    positions.push(x, halfHeight, z);
-    uvs.push(t, 1);
-    positions.push(x, -halfHeight, z);
-    uvs.push(t, 0);
-  }
-
-  for (let i = 0; i < segments; i++) {
-    const a = i * 2;
-    const b = a + 1;
-    const c = a + 2;
-    const d = a + 3;
-    indices.push(a, b, c);
-    indices.push(b, d, c);
-  }
-
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-  return geometry;
-}
-
-function createFallbackTexture() {
-  const data = new Uint8Array([226, 221, 212, 255]);
-  const texture = new THREE.DataTexture(data, 1, 1, THREE.RGBAFormat);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.needsUpdate = true;
-  return texture;
-}
-
-function loadTextures(renderer) {
-  const loader = new THREE.TextureLoader();
-  const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
-
-  const load = (index) =>
-    new Promise((resolve) => {
-      loader.load(
-        new URL(`images/img${index}.jpg`, document.baseURI).href,
-        (texture) => {
-          texture.colorSpace = THREE.SRGBColorSpace;
-          texture.anisotropy = maxAnisotropy;
-          texture.minFilter = THREE.LinearMipmapLinearFilter;
-          texture.magFilter = THREE.LinearFilter;
-          texture.generateMipmaps = true;
-          resolve(texture);
-        },
-        undefined,
-        () => resolve(createFallbackTexture())
-      );
-    });
-
-  return Promise.all(
-    Array.from({ length: CONFIG.totalImages }, (_, i) => load(i + 1))
-  );
-}
-
-function initWebGL() {
-  const scene = new THREE.Scene();
-
-  const fogColor = new THREE.Color(
-    getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() || '#f7f5f1'
-  );
-  fogColor.convertSRGBToLinear();
-
-  const camera = new THREE.PerspectiveCamera(45, state.width / state.height, 0.1, 100);
-  camera.position.set(0, 0, CONFIG.cameraZ + (state.isMobile ? 3 : 0));
-
-  const renderer = new THREE.WebGLRenderer({
-    antialias: true,
-    alpha: true,
-    powerPreference: 'high-performance',
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(state.width, state.height);
-  renderer.setClearColor(0x000000, 0);
-  renderer.domElement.classList.add('hero__canvas');
-  renderer.domElement.setAttribute('aria-hidden', 'true');
-  hero.appendChild(renderer.domElement);
-
-  const spiral = new THREE.Group();
-  spiral.position.y = CONFIG.spiralOffsetY;
-  scene.add(spiral);
-
-  function buildSpiral(textures) {
-    const totalTiles = CONFIG.tilesPerRevolution * CONFIG.revolutions;
-    const angleStep = (Math.PI * 2) / CONFIG.tilesPerRevolution;
-    const arcAngle = angleStep + CONFIG.tileOverlap;
-    const chord = 2 * CONFIG.startRadius * Math.sin(angleStep / 2);
-    const tileHeight = chord * CONFIG.tileHeightRatio;
-    const startY = ((totalTiles - 1) * CONFIG.spiralGap) / 2;
-
-    for (let i = 0; i < totalTiles; i++) {
-      const t = i / (totalTiles - 1);
-      const radius = THREE.MathUtils.lerp(CONFIG.startRadius, CONFIG.endRadius, t);
-
-      const geometry = createCurvedTileGeometry(radius, arcAngle, tileHeight, CONFIG.tileSegments);
-
-      const material = new THREE.ShaderMaterial({
-        vertexShader,
-        fragmentShader,
-        uniforms: {
-          uMap: { value: textures[i % CONFIG.totalImages] },
-          uCameraPosition: { value: camera.position },
-          uFogColor: { value: fogColor },
-        },
-        side: THREE.DoubleSide,
-        transparent: true,
-      });
-
-      const tile = new THREE.Mesh(geometry, material);
-      tile.position.y = startY - i * CONFIG.spiralGap;
-      tile.rotation.y = i * angleStep;
-      spiral.add(tile);
-    }
-  }
-
-  window.addEventListener('mousemove', (e) => {
-    if (state.isMobile) return;
-    state.mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-    state.mouseY = (e.clientY / window.innerHeight) * 2 - 1;
-    state.targetTiltX = state.mouseY * CONFIG.parallaxStrength;
-    state.targetTiltZ = state.mouseX * CONFIG.parallaxStrength * -0.5;
-  });
-
-  function onResize() {
-    state.isMobile = window.innerWidth < 768;
-    state.width = hero.clientWidth;
-    state.height = hero.clientHeight;
-
-    camera.aspect = state.width / state.height;
-    camera.updateProjectionMatrix();
-    camera.position.z = CONFIG.cameraZ + (state.isMobile ? 3 : 0);
-
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(state.width, state.height);
-
-    if (state.isMobile) {
-      state.targetTiltX = 0;
-      state.targetTiltZ = 0;
-    }
-  }
-  window.addEventListener('resize', onResize);
-
-  function tick() {
-    spiral.rotation.y += CONFIG.baseRotationSpeed + state.spinVelocity;
-    state.spinVelocity *= CONFIG.rotationDecay;
-
-    if (!state.isMobile) {
-      state.currentTiltX += (state.targetTiltX - state.currentTiltX) * CONFIG.cameraSmoothing;
-      state.currentTiltZ += (state.targetTiltZ - state.currentTiltZ) * CONFIG.cameraSmoothing;
-      spiral.rotation.x = state.currentTiltX;
-      spiral.rotation.z = state.currentTiltZ;
-    }
-
-    state.targetCameraY = -state.scrollProgress * CONFIG.cameraYMultiplier * 10;
-    state.currentCameraY += (state.targetCameraY - state.currentCameraY) * CONFIG.cameraSmoothing;
-    camera.position.y = state.currentCameraY;
-    camera.lookAt(0, state.currentCameraY * 0.4, 0);
-
-    renderer.render(scene, camera);
-    requestAnimationFrame(tick);
-  }
-
-  loadTextures(renderer).then((textures) => {
-    buildSpiral(textures);
-    onResize();
-    requestAnimationFrame(tick);
-    renderer.domElement.classList.add('hero__canvas--ready');
-  });
-}
-
-if ('requestIdleCallback' in window) {
-  window.requestIdleCallback(initWebGL, { timeout: 1500 });
-} else {
-  requestAnimationFrame(() => requestAnimationFrame(initWebGL));
-}
