@@ -2,3 +2,8 @@ node_modules
 dist
 .DS_Store
 .env
+
+# internal: catalogue extractor and project notes are kept out of the
+# public repo, since they document how the model order is derived
+tools/
+README.md
