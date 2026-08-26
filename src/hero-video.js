@@ -66,6 +66,9 @@ export function initHeroVideo() {
   else setTimeout(start, 400);
 }
 
+const DRIFT_PX_PER_SECOND = 26;
+const RESUME_AFTER_MS = 2600;
+
 export function initGallery() {
   const gallery = document.querySelector('[data-gallery]');
   if (!gallery) return;
@@ -74,23 +77,104 @@ export function initGallery() {
   const prev = gallery.querySelector('[data-gallery-prev]');
   const next = gallery.querySelector('[data-gallery-next]');
 
+  const originals = [...track.children];
+  if (!originals.length) return;
+
+  // A second copy of the strip means the drift can jump back by exactly
+  // one strip width at the seam, which lands on an identical frame and
+  // so is invisible.
+  originals.forEach((item) => {
+    const clone = item.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('img').forEach((img) => img.setAttribute('alt', ''));
+    track.appendChild(clone);
+  });
+
+  // The distance from the first original to its clone, which is the exact
+  // loop length. scrollWidth would be wrong here: it also counts the
+  // track's horizontal padding.
+  const stripWidth = () => {
+    const first = track.children[0];
+    const firstClone = track.children[originals.length];
+    if (!first || !firstClone) return 0;
+    return firstClone.getBoundingClientRect().left - first.getBoundingClientRect().left;
+  };
+
   const step = () => {
-    const item = track.querySelector('.gallery__item');
-    if (!item) return track.clientWidth * 0.8;
     const gap = parseFloat(getComputedStyle(track).columnGap || '0') || 0;
-    return item.getBoundingClientRect().width + gap;
+    return originals[0].getBoundingClientRect().width + gap;
   };
 
-  const sync = () => {
-    const max = track.scrollWidth - track.clientWidth - 1;
-    prev.disabled = track.scrollLeft <= 0;
-    next.disabled = track.scrollLeft >= max;
+  let paused = false;
+  let resumeTimer;
+
+  const holdFor = (ms) => {
+    paused = true;
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      paused = false;
+    }, ms);
   };
 
-  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  gallery.addEventListener('pointerenter', () => {
+    paused = true;
+    clearTimeout(resumeTimer);
+  });
+  gallery.addEventListener('pointerleave', () => {
+    paused = false;
+  });
+  gallery.addEventListener('focusin', () => {
+    paused = true;
+    clearTimeout(resumeTimer);
+  });
+  gallery.addEventListener('focusout', () => {
+    paused = false;
+  });
 
-  track.addEventListener('scroll', sync, { passive: true });
-  window.addEventListener('resize', sync);
-  sync();
+  // A wheel or a drag is the visitor taking over; give them a moment
+  // before the drift starts pulling again.
+  track.addEventListener('wheel', () => holdFor(RESUME_AFTER_MS), { passive: true });
+  track.addEventListener('pointerdown', () => holdFor(RESUME_AFTER_MS));
+  track.addEventListener('touchstart', () => holdFor(RESUME_AFTER_MS), { passive: true });
+
+  const nudge = (direction) => {
+    holdFor(RESUME_AFTER_MS);
+    track.scrollBy({ left: direction * step(), behavior: 'smooth' });
+  };
+  prev.addEventListener('click', () => nudge(-1));
+  next.addEventListener('click', () => nudge(1));
+
+  if (REDUCED.matches) return;
+
+  // scrollLeft is rounded to whole pixels on write, so a per-frame
+  // increment of well under 1px would round away to nothing every time.
+  // Carry the position in a float and assign it outright instead.
+  let position = track.scrollLeft;
+  let last = null;
+
+  track.addEventListener(
+    'scroll',
+    () => {
+      if (paused) position = track.scrollLeft;
+    },
+    { passive: true }
+  );
+
+  const drift = (now) => {
+    requestAnimationFrame(drift);
+
+    if (last === null) last = now;
+    const elapsed = Math.min(now - last, 100);
+    last = now;
+
+    if (paused || document.hidden) return;
+
+    const width = stripWidth();
+    if (width <= 0) return;
+
+    position += (DRIFT_PX_PER_SECOND * elapsed) / 1000;
+    if (position >= width) position -= width;
+    track.scrollLeft = position;
+  };
+  requestAnimationFrame(drift);
 }

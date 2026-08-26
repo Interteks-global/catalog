@@ -448,6 +448,7 @@ body.nav-open .nav__burger span:last-child {
 }
 
 .hero__video {
+  filter: contrast(1.06) saturate(1.12);
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -500,10 +501,9 @@ body.nav-open .nav__burger span:last-child {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background-color: rgba(247, 245, 241, 0.28);
   background-image:
-    radial-gradient(ellipse 52% 48% at 50% 43%, rgba(247, 245, 241, 0.58) 0%, rgba(247, 245, 241, 0) 76%),
-    linear-gradient(180deg, rgba(247, 245, 241, 0.92) 0%, rgba(247, 245, 241, 0.1) 26%, rgba(247, 245, 241, 0.14) 62%, rgba(247, 245, 241, 0.95) 100%);
+    radial-gradient(ellipse 46% 40% at 50% 47%, rgba(247, 245, 241, 0.82) 0%, rgba(247, 245, 241, 0.5) 42%, rgba(247, 245, 241, 0) 80%),
+    linear-gradient(180deg, rgba(247, 245, 241, 0.96) 0%, rgba(247, 245, 241, 0.9) 9%, rgba(247, 245, 241, 0.55) 15%, rgba(247, 245, 241, 0) 25%, rgba(247, 245, 241, 0) 71%, rgba(247, 245, 241, 0.5) 86%, rgba(247, 245, 241, 0.92) 95%, rgba(247, 245, 241, 0.95) 100%);
 }
 
 .hero__topbar,
@@ -517,8 +517,9 @@ body.nav-open .nav__burger span:last-child {
 .hero__signoff,
 .hero__cue {
   text-shadow:
-    0 0 7px rgba(247, 245, 241, 0.95),
-    0 1px 14px rgba(247, 245, 241, 0.9);
+    0 0 5px rgba(247, 245, 241, 1),
+    0 0 12px rgba(247, 245, 241, 0.98),
+    0 1px 20px rgba(247, 245, 241, 0.92);
 }
 
 .hero__topbar {
@@ -690,7 +691,6 @@ body.nav-open .nav__burger span:last-child {
   gap: clamp(12px, 1.6vw, 24px);
   padding: 4px var(--gutter);
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
 }
@@ -704,7 +704,6 @@ body.nav-open .nav__burger span:last-child {
   aspect-ratio: 2 / 3;
   overflow: hidden;
   background: var(--bg-soft);
-  scroll-snap-align: center;
 }
 
 .gallery__item img {
@@ -736,13 +735,8 @@ body.nav-open .nav__burger span:last-child {
   transition: opacity 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
 }
 
-.gallery__nav:hover:not(:disabled) {
+.gallery__nav:hover {
   border-color: var(--fg);
-}
-
-.gallery__nav:disabled {
-  opacity: 0.25;
-  cursor: default;
 }
 
 .gallery__nav--prev {
@@ -965,7 +959,7 @@ body.nav-open .nav__burger span:last-child {
 }
 .cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: clamp(20px, 2.4vw, 40px);
 }
 

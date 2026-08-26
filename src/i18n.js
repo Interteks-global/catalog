@@ -19,11 +19,10 @@ const DICT = {
 
     'hero.vol': 'Vol. 01 — Interteks Global',
     'hero.coords': 'Adıyaman · İstanbul · Barcelona',
-    'hero.index': 'Four labels · 3,692 models',
+    'hero.index': 'Since 1998 · 3,692 models',
     'hero.eyebrow': 'Cotton · Thread · Cloth',
-    'hero.line1': 'From cotton',
-    'hero.line2': 'to thread',
-    'hero.line3': 'to cloth.',
+    'hero.line1': 'From field to shelf,',
+    'hero.line2': 'end to end.',
     'hero.caption': 'Inside the Adıyaman mill: yarn, knit, dye, print and finish, all on one floor. Scroll to read the group.',
     'hero.scroll': 'Scroll',
     'hero.signoff': 'Adıyaman · est. 1998',
@@ -58,7 +57,7 @@ const DICT = {
     'practice.caption': 'The Adıyaman mill',
 
     'field.label': 'Brands · Chapter III',
-    'field.headline': 'Four labels, one <em>thread.</em>',
+    'field.headline': 'Our labels, one <em>thread.</em>',
     'field.c1.title': 'Grimelange',
     'field.c1.desc': 'Founded in 2020 on more than thirty years of production experience: a young, minimal reading of a complex craft. Affordable, sustainable and premium at once — less, but better.',
     'field.c1.tag': 'Since 2020 · Galataport',
@@ -137,14 +136,6 @@ const DICT = {
     'nav.stores': 'Stores',
 
     'hero.pauseVideo': 'Pause the background video',
-
-    'field.c4.title': 'Naellé',
-
-    'field.c4.desc': 'A timeless, elegant signature set in Marcellus. The product category and brand narrative are still being written, and will be completed to the same depth as Grimelange.',
-
-    'field.c4.tag': 'In development',
-
-    'field.note': 'Grimelange, Urban Beat and Ethiquet are in the catalogue below. Naellé joins once its collection is set.',
 
     'stores.label': 'Retail',
 
@@ -228,11 +219,10 @@ const DICT = {
 
     'hero.vol': 'Cilt 01 — Interteks Global',
     'hero.coords': 'Adıyaman · İstanbul · Barselona',
-    'hero.index': 'Dört marka · 3.692 model',
+    'hero.index': '1998’den beri · 3.692 model',
     'hero.eyebrow': 'Pamuk · İplik · Kumaş',
-    'hero.line1': 'Pamuktan',
-    'hero.line2': 'ipliğe',
-    'hero.line3': 'kumaşa.',
+    'hero.line1': 'Tarladan Rafa,',
+    'hero.line2': 'Tek Elden',
     'hero.caption': 'Adıyaman fabrikasının içinden: iplik, örgü, boya, baskı ve terbiye — hepsi tek çatı altında. Grubu okumak için kaydırın.',
     'hero.scroll': 'Kaydır',
     'hero.signoff': 'Adıyaman · 1998’den beri',
@@ -267,7 +257,7 @@ const DICT = {
     'practice.caption': 'Adıyaman fabrikası',
 
     'field.label': 'Markalar · Bölüm III',
-    'field.headline': 'Dört marka, tek <em>iplik.</em>',
+    'field.headline': 'Markalarımız, tek <em>iplik.</em>',
     'field.c1.title': 'Grimelange',
     'field.c1.desc': '2020’de, 30 yılı aşkın üretim tecrübemizin üzerine kurulan Grimelange, karmaşık üretim dünyasının genç ve dinamik yorumu. Minimal tasarım felsefesiyle satın alınabilir, sürdürülebilir ve premium giysiler üretiyor; “az çoktur” ilkesine inanıyor.',
     'field.c1.tag': '2020’den beri · Galataport',
@@ -346,14 +336,6 @@ const DICT = {
     'nav.stores': 'Mağazalar',
 
     'hero.pauseVideo': 'Arka plan videosunu duraklat',
-
-    'field.c4.title': 'Naellé',
-
-    'field.c4.desc': 'Marcellus tipografisiyle kurulmuş, zamansız ve zarif bir imza. Ürün kategorisi ve marka anlatısı henüz yazılıyor; Grimelange ile aynı derinlikte tamamlanacak.',
-
-    'field.c4.tag': 'Geliştirme aşamasında',
-
-    'field.note': 'Grimelange, Urban Beat ve Ethiquet aşağıdaki katalogda yer alıyor. Naellé, koleksiyonu belirlendiğinde eklenecek.',
 
     'stores.label': 'Perakende',
 

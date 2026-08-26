@@ -2,7 +2,7 @@
 
 A light-editorial site for Interteks Global — the textile group that started as a family
 workshop in Adıyaman in 1998 and now runs a 90,000 m² integrated mill, four fashion labels
-(**Grimelange**, **Urban Beat**, **Ethiquet**, **Naellé**), a head office in Istanbul and a
+(**Grimelange**, **Urban Beat** and **Ethiquet**), a head office in Istanbul and a
 design studio in Barcelona. Its catalogue chapter carries **3,692 models**.
 
 The hero is the group's own factory film. Below it, seven chapters alternate between three
