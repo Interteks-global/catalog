@@ -37,6 +37,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: auto;
+  overflow-x: hidden;
 }
 
 body {
@@ -73,6 +74,7 @@ ol {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 [hidden] {
   display: none !important;
@@ -841,6 +843,7 @@ body.nav-open .nav__burger span:last-child {
 .media {
   position: relative;
   overflow: hidden;
+  contain: paint;
   background: var(--bg-soft);
   clip-path: inset(100% 0% 0% 0%);
 }
@@ -1295,6 +1298,7 @@ textarea.field__input {
   flex-direction: column;
   gap: 6px;
   flex: 1;
+  cursor: pointer;
 }
 
 .product__name {
@@ -2085,6 +2089,8 @@ textarea.field__input {
 
   .nav__burger {
     display: inline-flex;
+    width: 44px;
+    height: 40px;
   }
 
   .nav__links {
@@ -2154,13 +2160,44 @@ textarea.field__input {
   .cart-trigger {
     padding: 9px 12px;
     gap: 8px;
+    min-height: 40px;
+  }
+
+  .lang__btn {
+    padding: 10px 6px;
+  }
+
+  .modal__close,
+  .drawer__close {
+    width: 42px;
+    height: 42px;
   }
 }
 
 @media (max-width: 768px) {
   .hero {
     padding-top: calc(var(--nav-h) + 14px);
-    padding-bottom: 28px;
+    padding-bottom: 24px;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .hero__video {
+    object-position: center;
+  }
+
+  .hero__title {
+    font-size: clamp(40px, 12vw, 90px);
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 16px;
+  }
+
+  .hero__videotoggle {
+    top: calc(var(--nav-h) + 14px);
+    width: 32px;
+    height: 32px;
   }
 
   .hero__topbar span:nth-child(2) {
@@ -2170,7 +2207,7 @@ textarea.field__input {
   .hero__bottom {
     grid-template-columns: 1fr;
     justify-items: start;
-    gap: 20px;
+    gap: 16px;
   }
 
   .hero__cue {
@@ -2265,6 +2302,24 @@ textarea.field__input {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
+  }
+
+  .product__add {
+    padding: 11px 12px;
+  }
+
+  .qty__btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .qty__input {
+    height: 38px;
+  }
+
+  .gallery__nav {
+    width: 38px;
+    height: 38px;
   }
 
   .modal__panel {

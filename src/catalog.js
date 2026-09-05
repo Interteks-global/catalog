@@ -433,7 +433,7 @@ function bindControls() {
       flashAdded(add);
       return;
     }
-    if (event.target.closest('.product__open')) openModal(product);
+    openModal(product);
   });
 
   dom.modalClose.addEventListener('click', closeModal);

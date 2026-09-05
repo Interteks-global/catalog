@@ -512,7 +512,7 @@
     <!-- Product detail -->
     <div class="modal" data-product-modal aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-name">
       <div class="modal__backdrop" data-modal-backdrop></div>
-      <div class="modal__panel">
+      <div class="modal__panel" data-lenis-prevent>
         <button
           type="button"
           class="modal__close"
@@ -589,7 +589,7 @@
     <!-- Request list -->
     <aside class="drawer" id="cart-drawer" data-cart-drawer aria-hidden="true" aria-labelledby="cart-title">
       <div class="drawer__backdrop" data-cart-backdrop></div>
-      <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="drawer__panel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="cart-title">
         <header class="drawer__head">
           <h2 class="drawer__title" id="cart-title" data-i18n="cart.title">Request list</h2>
           <button
