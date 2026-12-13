@@ -1,7 +1,9 @@
-import { t, getLang, onLangChange } from './i18n.js';
+import { t, getLang, getLocale, onLangChange } from './i18n.js';
 import { addItem, openCart } from './cart.js';
 import { lockScroll, unlockScroll } from './scroll-lock.js';
 import { swatchStops, swatchStyle } from './colours.js';
+import { loadPrices, priceRange, formatRange, pricesUpdated } from './prices.js';
+import { categoryDe, colourDe, descriptionDe, sizeDe } from './de.js';
 
 const DATA_URL = 'data/products.json';
 const PAGE_SIZE = 24;
@@ -25,10 +27,30 @@ const filters = {
 };
 
 const isTr = () => getLang() === 'tr';
+const isDe = () => getLang() === 'de';
 
 const imageUrl = (path, variant) => (path ? db.cdn + variant + path : '');
 
-const categoryName = (product) => db.categories[product.c][isTr() ? 1 : 0];
+const categoryLabel = (id) => {
+  const [en, tr] = db.categories[id];
+  if (isDe()) return categoryDe(en);
+  return isTr() ? tr : en;
+};
+
+const categoryName = (product) => categoryLabel(product.c);
+
+const sizeLabel = (size) => (isDe() ? sizeDe(size) : size);
+
+const descriptionText = (product) => {
+  if (isTr()) return product.tr;
+  if (isDe()) return descriptionDe(brandName(product), db.categories[product.c][0]);
+  return db.descriptions[product.d];
+};
+
+function paintPrice(el, range) {
+  el.textContent = range ? formatRange(range) : t('cat.priceOnRequest');
+  el.classList.toggle('is-on-request', !range);
+}
 
 const genderName = (product) =>
   [t('cat.women'), t('cat.men'), t('cat.unisex')][product.g] || '';
@@ -77,8 +99,12 @@ function applyFilters() {
 function updateCount() {
   const n = visible.length;
   dom.count.textContent = t(n === 1 ? 'cat.countOne' : 'cat.countMany', {
-    n: n.toLocaleString(getLang() === 'tr' ? 'tr-TR' : 'en-US'),
+    n: n.toLocaleString(getLocale()),
   });
+
+  const updated = pricesUpdated();
+  dom.priceNote.hidden = !updated;
+  dom.priceNote.textContent = updated ? t('cat.priceNote', { date: updated }) : '';
   dom.empty.hidden = n > 0;
 }
 
@@ -95,7 +121,10 @@ const cardObserver = new IntersectionObserver(
 
 const CARD_SWATCH_LIMIT = 4;
 
-const colourLabel = (colour) => (isTr() ? colour[1] : colour[0]) || colour[0] || colour[1];
+const colourLabel = (colour) => {
+  if (isDe()) return colourDe(colour[0] || colour[1]);
+  return (isTr() ? colour[1] : colour[0]) || colour[0] || colour[1];
+};
 
 function swatchNode(colour) {
   const li = document.createElement('li');
@@ -159,6 +188,7 @@ function card(product, index) {
       <h3 class="product__name"></h3>
       <p class="product__cat"></p>
       <ul class="swatches" role="list"></ul>
+      <p class="product__price"></p>
       <div class="product__foot">
         <span class="product__moq"></span>
         <button class="product__add" type="button" data-add></button>
@@ -170,6 +200,7 @@ function card(product, index) {
   li.querySelector('.product__cat').textContent =
     `${genderName(product)} · ${categoryName(product)}`;
   fillSwatches(li.querySelector('.swatches'), product.k, CARD_SWATCH_LIMIT);
+  paintPrice(li.querySelector('.product__price'), priceRange(product.i));
   li.querySelector('.product__moq').textContent = product.m
     ? `${t('cat.moq')} ${t('cat.moqUnit', { n: product.m })}`
     : '';
@@ -236,6 +267,11 @@ function paintModalImage() {
   });
 }
 
+function paintModalPrice() {
+  const colour = modalProduct.k[Number(dom.modalColour.value)];
+  paintPrice(dom.modalPrice, priceRange(modalProduct.i, colour?.[0], dom.modalSize.value));
+}
+
 function openModal(product) {
   const wasOpen = dom.modal.classList.contains('is-open');
   modalProduct = product;
@@ -246,7 +282,7 @@ function openModal(product) {
   dom.modalName.textContent = product.n;
   dom.modalCat.textContent = `${genderName(product)} · ${categoryName(product)}`;
   dom.modalCode.textContent = `${t('cat.code')}: ${product.i}`;
-  dom.modalDesc.textContent = isTr() ? product.tr : db.descriptions[product.d];
+  dom.modalDesc.textContent = descriptionText(product);
   dom.modalMoq.textContent = product.m ? t('cat.moqUnit', { n: product.m }) : '—';
 
   dom.modalThumbs.replaceChildren(
@@ -268,18 +304,19 @@ function openModal(product) {
 
   dom.modalColour.replaceChildren(
     new Option(t('modal.anyColour'), '-1'),
-    ...product.k.map((colour, i) => new Option(isTr() ? colour[1] : colour[0], String(i)))
+    ...product.k.map((colour, i) => new Option(colourLabel(colour), String(i)))
   );
   dom.modalColour.parentElement.hidden = product.k.length === 0;
 
   dom.modalSize.replaceChildren(
     new Option(t('modal.anySize'), ''),
-    ...[...product.z].sort((a, b) => sizeRank(a) - sizeRank(b)).map((s) => new Option(s, s))
+    ...[...product.z].sort((a, b) => sizeRank(a) - sizeRank(b)).map((s) => new Option(sizeLabel(s), s))
   );
   dom.modalSize.parentElement.hidden = product.z.length === 0;
 
   dom.modalQty.value = String(Math.max(product.m || 1, 1));
 
+  paintModalPrice();
   paintModalImage();
 
   dom.modal.classList.add('is-open');
@@ -340,11 +377,11 @@ function fillDependentSelects() {
 
   const compare = collator();
   const categoryIds = [...new Set(pool.map((p) => p.c))].sort((a, b) =>
-    compare.compare(db.categories[a][isTr() ? 1 : 0], db.categories[b][isTr() ? 1 : 0])
+    compare.compare(categoryLabel(a), categoryLabel(b))
   );
   dom.category.replaceChildren(
     new Option(t('cat.categoryAll'), '-1'),
-    ...categoryIds.map((id) => new Option(db.categories[id][isTr() ? 1 : 0], String(id)))
+    ...categoryIds.map((id) => new Option(categoryLabel(id), String(id)))
   );
   dom.category.value = String(filters.category);
   if (dom.category.selectedIndex === -1) {
@@ -368,7 +405,7 @@ function fillDependentSelects() {
     .sort((a, b) => sizeRank(a) - sizeRank(b));
   dom.size.replaceChildren(
     new Option(t('cat.sizeAll'), ''),
-    ...sizes.map((s) => new Option(s, s))
+    ...sizes.map((s) => new Option(sizeLabel(s), s))
   );
   dom.size.value = filters.size;
   if (dom.size.selectedIndex === -1) {
@@ -449,12 +486,17 @@ function bindControls() {
   });
 
   dom.modalColour.addEventListener('change', () => {
+    if (modalProduct) paintModalPrice();
     const index = Number(dom.modalColour.value);
     const colour = modalProduct?.k[index];
     if (colour && colour[2] >= 0) {
       modalImage = colour[2];
       paintModalImage();
     }
+  });
+
+  dom.modalSize.addEventListener('change', () => {
+    if (modalProduct) paintModalPrice();
   });
 
   dom.modalAdd.addEventListener('click', () => {
@@ -482,6 +524,7 @@ function buildSearchIndex() {
       db.brands[p.b],
       db.categories[p.c][0],
       db.categories[p.c][1],
+      categoryDe(db.categories[p.c][0]),
       db.genders[p.g],
     ]
       .join(' ')
@@ -501,7 +544,10 @@ async function loadData() {
   dom.status.textContent = t('cat.loading');
 
   try {
-    const response = await fetch(new URL(DATA_URL, document.baseURI));
+    const [response] = await Promise.all([
+      fetch(new URL(DATA_URL, document.baseURI)),
+      loadPrices(),
+    ]);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     db = await response.json();
   } catch (error) {
@@ -539,6 +585,7 @@ export function initCatalog() {
     sort: section.querySelector('[data-filter-sort]'),
     reset: section.querySelector('[data-filter-reset]'),
     count: section.querySelector('[data-catalog-count]'),
+    priceNote: section.querySelector('[data-catalog-price-note]'),
     grid: section.querySelector('[data-catalog-grid]'),
     empty: section.querySelector('[data-catalog-empty]'),
     more: section.querySelector('[data-catalog-more]'),
@@ -551,6 +598,7 @@ export function initCatalog() {
     modalName: document.querySelector('[data-modal-name]'),
     modalCat: document.querySelector('[data-modal-cat]'),
     modalCode: document.querySelector('[data-modal-code]'),
+    modalPrice: document.querySelector('[data-modal-price]'),
     modalDesc: document.querySelector('[data-modal-desc]'),
     modalMoq: document.querySelector('[data-modal-moq]'),
     modalColour: document.querySelector('[data-modal-colour]'),

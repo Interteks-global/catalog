@@ -1,6 +1,8 @@
 import { t, getLang, onLangChange } from './i18n.js';
 import { lockScroll, unlockScroll } from './scroll-lock.js';
 import { buildXlsx } from './xlsx.js';
+import { loadPrices, priceRange, formatRange } from './prices.js';
+import { categoryDe, colourDe, genderDe, sizeDe } from './de.js';
 
 const RECIPIENT = 'bilgiislem@internettekstil.com.tr';
 
@@ -81,7 +83,36 @@ function clearCart() {
   emit();
 }
 
-const localised = (pair) => (Array.isArray(pair) ? pair[getLang() === 'tr' ? 1 : 0] || pair[0] : pair || '');
+const localised = (pair, toGerman) => {
+  if (!Array.isArray(pair)) return pair || '';
+  if (getLang() === 'de') return toGerman(pair[0] || pair[1] || '');
+  return pair[getLang() === 'tr' ? 1 : 0] || pair[0];
+};
+
+const sizeLabel = (size) => (getLang() === 'de' && size ? sizeDe(size) : size);
+
+const itemPrice = (it) => priceRange(it.id, it.colour?.[0], it.size);
+
+const times = (range, qty) => range.map((value) => Math.round(value * qty * 100) / 100);
+
+// Exact prices export as numbers so the sheet can sum them; ranges go out as text.
+const priceCell = (range) => {
+  if (!range) return t('cat.priceOnRequest');
+  return range[0] === range[1] ? range[0] : formatRange(range);
+};
+
+function totalPriceText() {
+  const lines = items.map((it) => [itemPrice(it), it.qty]).filter(([range]) => range);
+  if (!lines.length) return '';
+
+  const total = lines.reduce(
+    ([min, max], [range, qty]) => [min + range[0] * qty, max + range[1] * qty],
+    [0, 0]
+  );
+  const missing = items.length - lines.length;
+  const note = missing ? ` (+ ${t('cart.unpriced', { n: missing })})` : '';
+  return `${t('cart.totalPrice')}: ${formatRange(times(total, 1))}${note}`;
+}
 
 function tableHeaders() {
   return [
@@ -95,24 +126,31 @@ function tableHeaders() {
     t('col.size'),
     t('col.qty'),
     t('col.moq'),
+    t('col.unitPrice'),
+    t('col.lineTotal'),
     t('col.image'),
   ];
 }
 
 function tableRows() {
-  return items.map((it, index) => [
-    index + 1,
-    it.brand,
-    it.name,
-    it.id,
-    localised(it.cat),
-    localised(it.gender),
-    localised(it.colour) || '—',
-    it.size || '—',
-    it.qty,
-    it.moq || '',
-    it.image || '',
-  ]);
+  return items.map((it, index) => {
+    const price = itemPrice(it);
+    return [
+      index + 1,
+      it.brand,
+      it.name,
+      it.id,
+      localised(it.cat, categoryDe),
+      localised(it.gender, genderDe),
+      localised(it.colour, colourDe) || '—',
+      sizeLabel(it.size) || '—',
+      it.qty,
+      it.moq || '',
+      priceCell(price),
+      price ? priceCell(times(price, it.qty)) : '',
+      it.image || '',
+    ];
+  });
 }
 
 function stamp() {
@@ -138,7 +176,7 @@ function exportXlsx() {
     sheetName: t('cart.title'),
     headers: tableHeaders(),
     rows: tableRows(),
-    widths: [5, 14, 26, 16, 24, 10, 18, 12, 9, 11, 46],
+    widths: [5, 14, 26, 16, 24, 10, 18, 12, 9, 11, 26, 26, 46],
   });
   download(blob, `interteks-global-request-${stamp()}.xlsx`);
   return true;
@@ -171,11 +209,13 @@ function itemLine(it, index) {
     it.brand,
     it.name,
     it.id,
-    localised(it.cat),
-    localised(it.colour),
-    it.size,
+    localised(it.cat, categoryDe),
+    localised(it.colour, colourDe),
+    sizeLabel(it.size),
   ].filter(Boolean);
-  return `${index + 1}. ${parts.join(' · ')} — ${t('col.qty')}: ${it.qty}`;
+  const price = itemPrice(it);
+  const unit = price ? formatRange(price) : t('cat.priceOnRequest');
+  return `${index + 1}. ${parts.join(' · ')} — ${t('col.qty')}: ${it.qty} — ${unit}`;
 }
 
 function buildMailBody(contact, { budget = Infinity } = {}) {
@@ -186,6 +226,7 @@ function buildMailBody(contact, { budget = Infinity } = {}) {
     ...contactBlock(contact),
     '',
     `${t('cart.items')}: ${items.length}   ${t('cart.totalUnits')}: ${totalUnits()}`,
+    totalPriceText(),
     '',
     '------------------------------------------------------------',
   ];
@@ -225,7 +266,9 @@ function itemNode(it) {
   li.className = 'cart-item';
   li.dataset.key = it.key;
 
-  const meta = [localised(it.cat), localised(it.colour), it.size].filter(Boolean).join(' · ');
+  const meta = [localised(it.cat, categoryDe), localised(it.colour, colourDe), sizeLabel(it.size)]
+    .filter(Boolean)
+    .join(' · ');
 
   li.innerHTML = `
     <div class="cart-item__thumb">
@@ -236,6 +279,7 @@ function itemNode(it) {
       <h4 class="cart-item__name"></h4>
       <p class="cart-item__meta"></p>
       <p class="cart-item__code"></p>
+      <p class="cart-item__price"></p>
     </div>
     <div class="cart-item__side">
       <div class="qty" role="group">
@@ -252,6 +296,10 @@ function itemNode(it) {
   li.querySelector('.cart-item__name').textContent = it.name;
   li.querySelector('.cart-item__meta').textContent = meta;
   li.querySelector('.cart-item__code').textContent = `${t('cat.code')}: ${it.id}`;
+  const price = itemPrice(it);
+  li.querySelector('.cart-item__price').textContent = price
+    ? formatRange(price)
+    : t('cat.priceOnRequest');
   li.querySelector('.qty__input').value = it.qty;
   li.querySelector('.qty__input').setAttribute('aria-label', `${t('cart.qty')} — ${it.name}`);
   li.querySelector('[data-remove]').textContent = t('cart.remove');
@@ -272,6 +320,8 @@ function render() {
   dom.summary.textContent = count
     ? `${count} ${count === 1 ? t('cart.item') : t('cart.items')} · ${t('cart.totalUnits')}: ${units}`
     : '';
+  dom.total.textContent = totalPriceText();
+  dom.total.hidden = !dom.total.textContent;
 
   dom.empty.hidden = count > 0;
   dom.body.hidden = count === 0;
@@ -329,6 +379,7 @@ export function initCart() {
     empty: drawer.querySelector('[data-cart-empty]'),
     body: drawer.querySelector('[data-cart-body]'),
     summary: drawer.querySelector('[data-cart-summary]'),
+    total: drawer.querySelector('[data-cart-total]'),
     status: drawer.querySelector('[data-cart-status]'),
     form: drawer.querySelector('[data-cart-form]'),
     lastFocus: null,
@@ -419,4 +470,6 @@ export function initCart() {
   });
 
   render();
+  // A list saved on an earlier visit needs prices before the catalogue is reached.
+  if (items.length) loadPrices().then(render);
 }

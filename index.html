@@ -51,6 +51,8 @@
           <button type="button" class="lang__btn" data-lang-btn="en" aria-pressed="true">EN</button>
           <span class="lang__sep" aria-hidden="true">/</span>
           <button type="button" class="lang__btn" data-lang-btn="tr" aria-pressed="false">TR</button>
+          <span class="lang__sep" aria-hidden="true">/</span>
+          <button type="button" class="lang__btn" data-lang-btn="de" aria-pressed="false">DE</button>
         </div>
 
         <button
@@ -413,6 +415,7 @@
               </div>
 
               <p class="catalog__count" data-catalog-count aria-live="polite"></p>
+              <p class="catalog__price-note" data-catalog-price-note hidden></p>
 
               <ul class="products" data-catalog-grid role="list"></ul>
 
@@ -553,6 +556,7 @@
           <h3 class="modal__name" id="modal-name" data-modal-name></h3>
           <p class="modal__cat" data-modal-cat></p>
           <p class="modal__code" data-modal-code></p>
+          <p class="modal__price" data-modal-price aria-live="polite"></p>
 
           <p class="modal__desc" data-modal-desc></p>
 
@@ -604,6 +608,7 @@
         </header>
 
         <p class="drawer__summary" data-cart-summary aria-live="polite"></p>
+        <p class="drawer__total" data-cart-total hidden></p>
 
         <div class="drawer__empty" data-cart-empty>
           <p data-i18n="cart.empty">Your request list is empty. Add models from the catalogue.</p>
