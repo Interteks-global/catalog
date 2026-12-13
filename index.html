@@ -71,6 +71,7 @@
           </svg>
           <span class="cart-trigger__label" data-i18n="nav.cart">Request list</span>
           <span class="cart-trigger__badge" data-cart-badge hidden></span>
+          <span class="cart-trigger__total" data-cart-header-total hidden></span>
         </button>
 
         <button
@@ -608,7 +609,8 @@
         </header>
 
         <p class="drawer__summary" data-cart-summary aria-live="polite"></p>
-        <p class="drawer__total" data-cart-total hidden></p>
+        <p class="drawer__discount" data-cart-discount aria-live="polite" hidden></p>
+        <dl class="drawer__total" data-cart-total hidden></dl>
 
         <div class="drawer__empty" data-cart-empty>
           <p data-i18n="cart.empty">Your request list is empty. Add models from the catalogue.</p>

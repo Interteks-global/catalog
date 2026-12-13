@@ -95,12 +95,13 @@ function zip(files, date) {
     raw(e.nameBytes);
   }
 
+  const centralLength = offset - centralStart;
   u32(0x06054b50);
   u16(0);
   u16(0);
   u16(entries.length);
   u16(entries.length);
-  u32(offset - centralStart);
+  u32(centralLength);
   u32(centralStart);
   u16(0);
 

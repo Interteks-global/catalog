@@ -1,4 +1,5 @@
 import { getLocale } from './i18n.js';
+import { DISCOUNT_FROM, DISCOUNT_RATE } from './order.js';
 
 const DATA_URL = 'data/prices.json';
 
@@ -51,6 +52,14 @@ export function formatPrice(value) {
 
 export function formatRange([min, max]) {
   return min === max ? formatPrice(min) : `${formatPrice(min)} – ${formatPrice(max)}`;
+}
+
+/** The order terms, formatted for the current language. */
+export function discountTerms() {
+  return {
+    min: DISCOUNT_FROM.toLocaleString(getLocale()),
+    rate: new Intl.NumberFormat(getLocale(), { style: 'percent' }).format(DISCOUNT_RATE),
+  };
 }
 
 export function pricesUpdated() {

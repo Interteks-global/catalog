@@ -2,7 +2,7 @@ import { t, getLang, getLocale, onLangChange } from './i18n.js';
 import { addItem, openCart } from './cart.js';
 import { lockScroll, unlockScroll } from './scroll-lock.js';
 import { swatchStops, swatchStyle } from './colours.js';
-import { loadPrices, priceRange, formatRange, pricesUpdated } from './prices.js';
+import { loadPrices, priceRange, formatRange, pricesUpdated, discountTerms } from './prices.js';
 import { categoryDe, colourDe, descriptionDe, sizeDe } from './de.js';
 
 const DATA_URL = 'data/products.json';
@@ -104,7 +104,7 @@ function updateCount() {
 
   const updated = pricesUpdated();
   dom.priceNote.hidden = !updated;
-  dom.priceNote.textContent = updated ? t('cat.priceNote', { date: updated }) : '';
+  dom.priceNote.textContent = updated ? t('cat.priceNote', { date: updated, ...discountTerms() }) : '';
   dom.empty.hidden = n > 0;
 }
 

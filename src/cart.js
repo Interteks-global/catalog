@@ -1,7 +1,8 @@
-import { t, getLang, onLangChange } from './i18n.js';
+import { t, getLang, getLocale, onLangChange } from './i18n.js';
 import { lockScroll, unlockScroll } from './scroll-lock.js';
 import { buildXlsx } from './xlsx.js';
-import { loadPrices, priceRange, formatRange } from './prices.js';
+import { loadPrices, priceRange, formatRange, discountTerms } from './prices.js';
+import { priceOrder } from './order.js';
 import { categoryDe, colourDe, genderDe, sizeDe } from './de.js';
 
 const RECIPIENT = 'bilgiislem@internettekstil.com.tr';
@@ -35,8 +36,6 @@ function emit() {
   save();
   render();
 }
-
-const totalUnits = () => items.reduce((sum, it) => sum + it.qty, 0);
 
 const itemKey = (id, colour, size) => `${id}|${colour || ''}|${size || ''}`;
 
@@ -93,25 +92,32 @@ const sizeLabel = (size) => (getLang() === 'de' && size ? sizeDe(size) : size);
 
 const itemPrice = (it) => priceRange(it.id, it.colour?.[0], it.size);
 
-const times = (range, qty) => range.map((value) => Math.round(value * qty * 100) / 100);
+const currentOrder = () => priceOrder(items, itemPrice);
 
 // Exact prices export as numbers so the sheet can sum them; ranges go out as text.
-const priceCell = (range) => {
-  if (!range) return t('cat.priceOnRequest');
-  return range[0] === range[1] ? range[0] : formatRange(range);
-};
+const priceCell = (range) => (range[0] === range[1] ? range[0] : formatRange(range));
 
-function totalPriceText() {
-  const lines = items.map((it) => [itemPrice(it), it.qty]).filter(([range]) => range);
-  if (!lines.length) return '';
+const negative = (range) => `−${formatRange(range)}`;
 
-  const total = lines.reduce(
-    ([min, max], [range, qty]) => [min + range[0] * qty, max + range[1] * qty],
-    [0, 0]
-  );
-  const missing = items.length - lines.length;
-  const note = missing ? ` (+ ${t('cart.unpriced', { n: missing })})` : '';
-  return `${t('cart.totalPrice')}: ${formatRange(times(total, 1))}${note}`;
+function totalText(order) {
+  const note = order.unpriced ? ` (+ ${t('cart.unpriced', { n: order.unpriced })})` : '';
+  return formatRange(order.total) + note;
+}
+
+/** [label, value] pairs shared by the drawer, the e-mail and the exported sheets. */
+function summaryRows(order) {
+  const rows = [];
+  if (order.hasPrices) {
+    if (order.discounted) {
+      rows.push(
+        [t('cart.subtotal'), formatRange(order.subtotal)],
+        [t('cart.discount', discountTerms()), negative(order.discount)]
+      );
+    }
+    rows.push([`${t('cart.totalPrice')} (${t('cart.vat')})`, totalText(order)]);
+  }
+  rows.push([t('cart.delivery'), t('cart.deliveryValue')]);
+  return rows;
 }
 
 function tableHeaders() {
@@ -127,14 +133,19 @@ function tableHeaders() {
     t('col.qty'),
     t('col.moq'),
     t('col.unitPrice'),
+    t('col.discount'),
+    t('col.netPrice'),
     t('col.lineTotal'),
     t('col.image'),
   ];
 }
 
 function tableRows() {
-  return items.map((it, index) => {
-    const price = itemPrice(it);
+  const order = currentOrder();
+  const rate = order.discounted ? discountTerms().rate : '';
+
+  const rows = items.map((it, index) => {
+    const line = order.lines[index];
     return [
       index + 1,
       it.brand,
@@ -146,11 +157,26 @@ function tableRows() {
       sizeLabel(it.size) || '—',
       it.qty,
       it.moq || '',
-      priceCell(price),
-      price ? priceCell(times(price, it.qty)) : '',
+      line ? priceCell(line.list) : t('cat.priceOnRequest'),
+      line ? rate : '',
+      line ? priceCell(line.net) : '',
+      line ? priceCell(line.total) : '',
       it.image || '',
     ];
   });
+
+  // Totals sit under the table: label in the model column, figure under the line totals.
+  const footer = (label, value, qty = '') => {
+    const row = Array(15).fill('');
+    row[2] = label;
+    row[8] = qty;
+    row[13] = value;
+    return row;
+  };
+  const exact = order.total[0] === order.total[1] && !order.unpriced;
+  const summary = summaryRows(order).map(([label, value]) => footer(label, value));
+  if (order.hasPrices && exact) summary[summary.length - 2][13] = order.total[0];
+  return [...rows, footer('', ''), footer(t('cart.totalUnits'), '', order.units), ...summary];
 }
 
 function stamp() {
@@ -176,7 +202,7 @@ function exportXlsx() {
     sheetName: t('cart.title'),
     headers: tableHeaders(),
     rows: tableRows(),
-    widths: [5, 14, 26, 16, 24, 10, 18, 12, 9, 11, 26, 26, 46],
+    widths: [5, 14, 26, 16, 24, 10, 18, 12, 9, 11, 28, 10, 28, 28, 46],
   });
   download(blob, `interteks-global-request-${stamp()}.xlsx`);
   return true;
@@ -204,7 +230,7 @@ function contactBlock(contact) {
   ].filter(Boolean);
 }
 
-function itemLine(it, index) {
+function itemLine(it, index, line) {
   const parts = [
     it.brand,
     it.name,
@@ -213,20 +239,22 @@ function itemLine(it, index) {
     localised(it.colour, colourDe),
     sizeLabel(it.size),
   ].filter(Boolean);
-  const price = itemPrice(it);
-  const unit = price ? formatRange(price) : t('cat.priceOnRequest');
-  return `${index + 1}. ${parts.join(' · ')} — ${t('col.qty')}: ${it.qty} — ${unit}`;
+  const amount = line
+    ? `${it.qty} × ${formatRange(line.net)} = ${formatRange(line.total)}`
+    : `${t('col.qty')}: ${it.qty} — ${t('cat.priceOnRequest')}`;
+  return `${index + 1}. ${parts.join(' · ')} — ${amount}`;
 }
 
 function buildMailBody(contact, { budget = Infinity } = {}) {
+  const order = currentOrder();
   const head = [
     t('export.title'),
     `${t('export.date')}: ${stamp()}`,
     '',
     ...contactBlock(contact),
     '',
-    `${t('cart.items')}: ${items.length}   ${t('cart.totalUnits')}: ${totalUnits()}`,
-    totalPriceText(),
+    `${t('cart.items')}: ${items.length}   ${t('cart.totalUnits')}: ${order.units}`,
+    ...summaryRows(order).map(([label, value]) => `${label}: ${value}`),
     '',
     '------------------------------------------------------------',
   ];
@@ -236,7 +264,7 @@ function buildMailBody(contact, { budget = Infinity } = {}) {
   let truncated = false;
 
   items.forEach((it, index) => {
-    const line = itemLine(it, index);
+    const line = itemLine(it, index, order.lines[index]);
     if (used + line.length > budget) {
       truncated = true;
       return;
@@ -261,7 +289,7 @@ function buildMailtoUrl(contact) {
   return { url, truncated };
 }
 
-function itemNode(it) {
+function itemNode(it, line) {
   const li = document.createElement('li');
   li.className = 'cart-item';
   li.dataset.key = it.key;
@@ -296,10 +324,7 @@ function itemNode(it) {
   li.querySelector('.cart-item__name').textContent = it.name;
   li.querySelector('.cart-item__meta').textContent = meta;
   li.querySelector('.cart-item__code').textContent = `${t('cat.code')}: ${it.id}`;
-  const price = itemPrice(it);
-  li.querySelector('.cart-item__price').textContent = price
-    ? formatRange(price)
-    : t('cat.priceOnRequest');
+  paintLinePrice(li.querySelector('.cart-item__price'), it, line);
   li.querySelector('.qty__input').value = it.qty;
   li.querySelector('.qty__input').setAttribute('aria-label', `${t('cart.qty')} — ${it.name}`);
   li.querySelector('[data-remove]').textContent = t('cart.remove');
@@ -307,11 +332,58 @@ function itemNode(it) {
   return li;
 }
 
+function paintLinePrice(el, it, line) {
+  if (!line) {
+    el.textContent = t('cat.priceOnRequest');
+    return;
+  }
+  const unit = document.createElement('span');
+  unit.className = 'cart-item__unit';
+  if (line.net[0] !== line.list[0]) {
+    const was = document.createElement('s');
+    was.textContent = formatRange(line.list);
+    unit.append(was, ' ');
+  }
+  unit.append(`${formatRange(line.net)} × ${it.qty}`);
+
+  const total = document.createElement('strong');
+  total.textContent = formatRange(line.total);
+  el.replaceChildren(unit, total);
+}
+
+function renderTotals(order) {
+  dom.total.hidden = items.length === 0;
+  dom.total.replaceChildren(
+    ...summaryRows(order).map(([label, value]) => {
+      const row = document.createElement('div');
+      const dt = document.createElement('dt');
+      const dd = document.createElement('dd');
+      dt.textContent = label;
+      dd.textContent = value;
+      row.append(dt, dd);
+      return row;
+    })
+  );
+
+  dom.discount.hidden = items.length === 0;
+  dom.discount.classList.toggle('is-applied', order.discounted);
+  dom.discount.textContent = order.discounted
+    ? t('cart.discountApplied', discountTerms())
+    : t('cart.discountHint', {
+        ...discountTerms(),
+        n: order.missingUnits.toLocaleString(getLocale()),
+      });
+
+  dom.headerTotal.hidden = !order.hasPrices;
+  dom.headerTotal.textContent = order.hasPrices ? formatRange(order.total) : '';
+}
+
 function render() {
   if (!dom) return;
+  const order = currentOrder();
 
   const count = items.length;
-  const units = totalUnits();
+  const { units } = order;
 
   dom.badge.textContent = count ? String(count) : '';
   dom.badge.hidden = count === 0;
@@ -320,13 +392,12 @@ function render() {
   dom.summary.textContent = count
     ? `${count} ${count === 1 ? t('cart.item') : t('cart.items')} · ${t('cart.totalUnits')}: ${units}`
     : '';
-  dom.total.textContent = totalPriceText();
-  dom.total.hidden = !dom.total.textContent;
+  renderTotals(order);
 
   dom.empty.hidden = count > 0;
   dom.body.hidden = count === 0;
 
-  dom.list.replaceChildren(...items.map(itemNode));
+  dom.list.replaceChildren(...items.map((it, index) => itemNode(it, order.lines[index])));
 }
 
 function readContact() {
@@ -380,6 +451,8 @@ export function initCart() {
     body: drawer.querySelector('[data-cart-body]'),
     summary: drawer.querySelector('[data-cart-summary]'),
     total: drawer.querySelector('[data-cart-total]'),
+    discount: drawer.querySelector('[data-cart-discount]'),
+    headerTotal: trigger.querySelector('[data-cart-header-total]'),
     status: drawer.querySelector('[data-cart-status]'),
     form: drawer.querySelector('[data-cart-form]'),
     lastFocus: null,
