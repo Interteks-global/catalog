@@ -618,16 +618,16 @@
         </div>
 
         <div class="drawer__body" data-cart-body hidden>
-          <ul class="cart-list" data-cart-list role="list"></ul>
-
           <div class="drawer__actions">
-            <p class="drawer__actions-label" data-i18n="cart.export">Download</p>
+            <p class="drawer__actions-label" data-i18n="cart.export">Download the list</p>
             <div class="drawer__buttons">
-              <button type="button" class="btn" data-export-xlsx data-i18n="cart.exportXlsx">Excel (.xlsx)</button>
+              <button type="button" class="btn btn--solid" data-export-xlsx data-i18n="cart.exportXlsx">Excel (.xlsx)</button>
               <button type="button" class="btn" data-export-csv data-i18n="cart.exportCsv">CSV (.csv)</button>
               <button type="button" class="btn btn--ghost" data-cart-copy data-i18n="cart.copy">Copy list as text</button>
             </div>
           </div>
+
+          <ul class="cart-list" data-cart-list role="list"></ul>
 
           <form class="drawer__form" data-cart-form novalidate>
             <p class="drawer__actions-label" data-i18n="cart.sendTitle">Send by e-mail</p>

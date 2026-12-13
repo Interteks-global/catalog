@@ -1451,6 +1451,11 @@ textarea.field__input {
   display: none;
 }
 
+.drawer__body .drawer__actions {
+  padding-top: 18px;
+  border-top: 0;
+}
+
 .drawer__total > div {
   display: flex;
   justify-content: space-between;
