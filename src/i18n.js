@@ -104,7 +104,7 @@ const DICT = {
     'cat.women': "Women's",
     'cat.men': "Men's",
     'cat.unisex': 'Unisex',
-    'cat.priceOnRequest': 'Price on request',
+    'cat.priceOnRequest': 'Contact us for the price',
     'cat.priceNote': 'Prices are retail list prices (PSF) in Turkish lira, Turkish VAT included. {rate} off orders of {min} pieces or more. Goods handed over in Adıyaman. As of {date}',
 
     'modal.close': 'Close',
@@ -319,7 +319,7 @@ const DICT = {
     'cat.women': 'Kadın',
     'cat.men': 'Erkek',
     'cat.unisex': 'Unisex',
-    'cat.priceOnRequest': 'Fiyat sorunuz',
+    'cat.priceOnRequest': 'Fiyat için iletişime geçin',
     'cat.priceNote': 'Fiyatlar perakende satış fiyatıdır (PSF), Türk lirası cinsindendir ve KDV dahildir. {min} adet ve üzeri siparişlerde {rate} indirim uygulanır. Adıyaman teslimidir. Güncelleme: {date}',
 
     'modal.close': 'Kapat',
@@ -542,7 +542,7 @@ const DICT = {
     'cat.women': 'Damen',
     'cat.men': 'Herren',
     'cat.unisex': 'Unisex',
-    'cat.priceOnRequest': 'Preis auf Anfrage',
+    'cat.priceOnRequest': 'Für den Preis kontaktieren Sie uns',
     'cat.priceNote': 'Alle Preise sind Einzelhandelspreise (PSF) in Türkischen Lira, inkl. türkischer MwSt. {rate} Rabatt ab {min} Stück. Übergabe der Ware in Adıyaman. Stand: {date}',
 
     'modal.close': 'Schließen',
